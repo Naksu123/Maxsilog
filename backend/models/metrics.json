@@ -1,6 +1,6 @@
 {
   "selected_model": "Gradient Boosting Regressor",
-  "model_version": "v_20261208_135902",
+  "model_version": "v_20261209_111645",
   "random_state": 42,
   "train_size": 1986,
   "test_size": 497,
