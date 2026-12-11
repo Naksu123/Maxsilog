@@ -21,12 +21,12 @@ from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from sklearn.pipeline import Pipeline
-from sklearn.compose import ColumnTransformer
+from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
 from .dataset_manager import audit_and_prepare_dataset, compute_file_sha256
-from .pipeline import build_preprocessors
+from .pipeline import build_preprocessors, BrandMedianEncoder
 
 MYT_TIMEZONE = pytz.timezone("Asia/Kuala_Lumpur")
 RANDOM_STATE = 42
@@ -270,11 +270,22 @@ class RetrainManager:
                 pass
         return "v1.2.0-research"
 
-    def _build_metadata_payload(self, df_clean: pd.DataFrame, version_id: str) -> Dict[str, Any]:
+    def _build_metadata_payload(
+        self,
+        df_clean: pd.DataFrame,
+        version_id: str,
+        brand_medians: Optional[Dict[str, float]] = None,
+        global_median: Optional[float] = None,
+    ) -> Dict[str, Any]:
         """Compute statistical boundaries, categories, and autofill stats for runtime metadata."""
         unique_models = sorted([str(m) for m in df_clean["Model"].dropna().unique() if str(m) != "Unknown"])
         unique_gear_types = sorted([str(g) for g in df_clean["Gear_Type"].dropna().unique()])
         unique_states = sorted([str(s) for s in df_clean["State"].dropna().unique() if str(s) != "Unknown"])
+
+        if brand_medians is None:
+            brand_medians = {str(k): float(v) for k, v in df_clean.groupby("Brand")["List_Price"].median().to_dict().items()}
+        if global_median is None:
+            global_median = float(df_clean["List_Price"].median())
 
         model_stats = {}
         for m in unique_models:
@@ -297,6 +308,8 @@ class RetrainManager:
             "author": "University of Negros Occidental - Recoletos Research Team",
             "target_variable": "List_Price",
             "currency": "MYR (RM)",
+            "brand_medians": brand_medians,
+            "global_median_price": global_median,
             "features": {
                 "numerical": [
                     {"name": "Mileage", "description": "Odometer reading in kilometers", "unit": "KM", "min": float(df_clean["Mileage"].min()), "max": float(df_clean["Mileage"].max()), "median": float(df_clean["Mileage"].median())},
@@ -441,18 +454,28 @@ class RetrainManager:
                     "record": record
                 }
 
-            # 2. Features and Target preparation
+            # 2. Features and Target preparation (Phase 2 fold-safe 15-feature log-target architecture)
             self.current_job["progress"] = "Partitioning training and test splits (80/20)..."
-            numerical_features = ["Mileage", "Vehicle_Age", "Engine_Size", "Mileage_Per_Year"]
-            categorical_features = ["Brand", "Model", "Gear_Type", "State"]
+            base_numerical_features = [
+                "Mileage", "Vehicle_Age", "Engine_Size", "Mileage_Per_Year",
+                "Log_Mileage", "Age_Squared", "Log_Age", "Engine_Squared"
+            ]
+            numerical_features = base_numerical_features + ["Brand_Median"]
+            categorical_features = ["Brand", "Model", "Gear_Type", "State", "Body_Type", "Is_Luxury"]
             target_variable = "List_Price"
 
-            X = df_clean[numerical_features + categorical_features].copy()
+            input_features = base_numerical_features + categorical_features
+            X = df_clean[input_features].copy()
             y = df_clean[target_variable].copy()
 
             X_train, X_test, y_train, y_test = train_test_split(
                 X, y, test_size=0.20, random_state=RANDOM_STATE
             )
+            train_brand_medians = {
+                str(k): float(v)
+                for k, v in y_train.groupby(X_train["Brand"]).median().to_dict().items()
+            }
+            train_global_median = float(y_train.median())
 
             # 3. Build Preprocessing Pipelines
             linear_preprocessor, tree_preprocessor = build_preprocessors(
@@ -462,44 +485,66 @@ class RetrainManager:
 
             # 4. Initialize All 4 Candidate Model Pipelines
             candidate_pipelines = {
-                "Simple Linear Regression (Baseline)": Pipeline([
-                    ('prep', ColumnTransformer(
-                        transformers=[
-                            ('num', Pipeline([
-                                ('imputer', SimpleImputer(strategy='median')),
-                                ('scaler', StandardScaler())
-                            ]), ['Mileage'])
-                        ],
-                        remainder='drop'
-                    )),
-                    ('model', LinearRegression())
-                ]),
-                "Ridge Regression": Pipeline([
-                    ('prep', linear_preprocessor),
-                    ('model', Ridge(alpha=10.0, random_state=RANDOM_STATE))
-                ]),
-                "Random Forest Regressor": Pipeline([
-                    ('prep', tree_preprocessor),
-                    ('model', RandomForestRegressor(
-                        n_estimators=100,
-                        max_depth=15,
-                        min_samples_split=5,
-                        min_samples_leaf=2,
-                        random_state=RANDOM_STATE,
-                        n_jobs=1
-                    ))
-                ]),
-                "Gradient Boosting Regressor": Pipeline([
-                    ('prep', tree_preprocessor),
-                    ('model', GradientBoostingRegressor(
-                        n_estimators=150,
-                        learning_rate=0.1,
-                        max_depth=5,
-                        min_samples_split=5,
-                        min_samples_leaf=2,
-                        random_state=RANDOM_STATE
-                    ))
-                ])
+                "Simple Linear Regression (Baseline)": TransformedTargetRegressor(
+                    regressor=Pipeline([
+                        ('prep', ColumnTransformer(
+                            transformers=[
+                                ('num', Pipeline([
+                                    ('imputer', SimpleImputer(strategy='median')),
+                                    ('scaler', StandardScaler())
+                                ]), ['Mileage', 'Vehicle_Age'])
+                            ],
+                            remainder='drop'
+                        )),
+                        ('model', LinearRegression())
+                    ]),
+                    func=np.log1p,
+                    inverse_func=np.expm1
+                ),
+                "Ridge Regression": TransformedTargetRegressor(
+                    regressor=Pipeline([
+                        ('brand_enc', BrandMedianEncoder(target_is_log=True)),
+                        ('prep', linear_preprocessor),
+                        ('model', Ridge(alpha=1.0, random_state=RANDOM_STATE))
+                    ]),
+                    func=np.log1p,
+                    inverse_func=np.expm1
+                ),
+                "Random Forest Regressor": TransformedTargetRegressor(
+                    regressor=Pipeline([
+                        ('brand_enc', BrandMedianEncoder(target_is_log=True)),
+                        ('prep', tree_preprocessor),
+                        ('model', RandomForestRegressor(
+                            n_estimators=350,
+                            max_depth=20,
+                            max_features=0.6,
+                            min_samples_split=2,
+                            min_samples_leaf=1,
+                            random_state=RANDOM_STATE,
+                            n_jobs=1
+                        ))
+                    ]),
+                    func=np.log1p,
+                    inverse_func=np.expm1
+                ),
+                "Gradient Boosting Regressor": TransformedTargetRegressor(
+                    regressor=Pipeline([
+                        ('brand_enc', BrandMedianEncoder(target_is_log=True)),
+                        ('prep', tree_preprocessor),
+                        ('model', GradientBoostingRegressor(
+                            loss='huber',
+                            n_estimators=350,
+                            learning_rate=0.045,
+                            max_depth=6,
+                            min_samples_split=4,
+                            min_samples_leaf=2,
+                            subsample=0.85,
+                            random_state=RANDOM_STATE
+                        ))
+                    ]),
+                    func=np.log1p,
+                    inverse_func=np.expm1
+                )
             }
 
             # 5. 5-Fold Cross Validation on Training Split
@@ -659,7 +704,12 @@ class RetrainManager:
                 json.dump(metrics_data, f, indent=2)
 
             # Generate and archive metadata.json (statistical boundaries and UI lookups)
-            metadata_payload = self._build_metadata_payload(df_clean, version_id)
+            metadata_payload = self._build_metadata_payload(
+                df_clean,
+                version_id,
+                brand_medians=train_brand_medians,
+                global_median=train_global_median,
+            )
             with open(os.path.join(version_dir, "metadata.json"), "w", encoding="utf-8") as f:
                 json.dump(metadata_payload, f, indent=2)
 

@@ -19,19 +19,19 @@ from typing import Dict, Any
 from sklearn.model_selection import train_test_split, KFold, cross_validate
 from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.ensemble import RandomForestRegressor, GradientBoostingRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score, mean_absolute_percentage_error
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer, TransformedTargetRegressor
 from sklearn.impute import SimpleImputer
 from sklearn.preprocessing import StandardScaler
 
 try:
-    from backend.ml.pipeline import clean_dataset, build_preprocessors
+    from backend.ml.pipeline import clean_dataset, build_preprocessors, BrandMedianEncoder
 except ImportError:
     try:
-        from ml.pipeline import clean_dataset, build_preprocessors
+        from ml.pipeline import clean_dataset, build_preprocessors, BrandMedianEncoder
     except ImportError:
-        from pipeline import clean_dataset, build_preprocessors
+        from pipeline import clean_dataset, build_preprocessors, BrandMedianEncoder
 
 RANDOM_STATE = 42
 
@@ -56,10 +56,11 @@ def train_and_benchmark(
     print(f"Cleaned dataset saved to {clean_csv_path} ({len(df_clean)} rows)")
 
     # 2. Features and Target setup
-    numerical_features = [
+    base_numerical_features = [
         "Mileage", "Vehicle_Age", "Engine_Size", "Mileage_Per_Year",
-        "Log_Mileage", "Age_Squared", "Log_Age", "Engine_Squared", "Brand_Median"
+        "Log_Mileage", "Age_Squared", "Log_Age", "Engine_Squared"
     ]
+    numerical_features = base_numerical_features + ["Brand_Median"]
     categorical_features = ["Brand", "Model", "Gear_Type", "State", "Body_Type", "Is_Luxury"]
     target_variable = "List_Price"
 
@@ -71,15 +72,17 @@ def train_and_benchmark(
         X_raw, y_raw, test_size=0.20, random_state=RANDOM_STATE
     )
 
-    # Compute Brand Median Price strictly on training split to eliminate target leakage
-    brand_medians = y_train.groupby(X_train_raw["Brand"]).median().to_dict()
+    # Compute Brand Median Price on training split solely for UI/metadata export;
+    # model pipelines fit BrandMedianEncoder inside each CV fold to eliminate within-CV leakage.
+    brand_medians = {
+        str(k): float(v)
+        for k, v in y_train.groupby(X_train_raw["Brand"]).median().to_dict().items()
+    }
     global_median = float(y_train.median())
 
-    X_train_raw["Brand_Median"] = X_train_raw["Brand"].map(brand_medians).fillna(global_median)
-    X_test_raw["Brand_Median"] = X_test_raw["Brand"].map(brand_medians).fillna(global_median)
-
-    X_train = X_train_raw[numerical_features + categorical_features].copy()
-    X_test = X_test_raw[numerical_features + categorical_features].copy()
+    input_features = base_numerical_features + categorical_features
+    X_train = X_train_raw[input_features].copy()
+    X_test = X_test_raw[input_features].copy()
 
     print(f"Dataset split: Train = {len(X_train)} samples, Test = {len(X_test)} samples")
 
@@ -109,8 +112,9 @@ def train_and_benchmark(
         inverse_func=np.expm1
     )
 
-    # Model 2: Ridge Regression (L2 regularization with log-target transformation)
+    # Model 2: Ridge Regression (L2 regularization with fold-safe BrandMedianEncoder + log-target transformation)
     ridge_raw_pipeline = Pipeline([
+        ('brand_enc', BrandMedianEncoder(target_is_log=True)),
         ('prep', linear_preprocessor),
         ('model', Ridge(alpha=1.0, random_state=RANDOM_STATE))
     ])
@@ -120,8 +124,9 @@ def train_and_benchmark(
         inverse_func=np.expm1
     )
 
-    # Model 3: Random Forest Regressor (350 trees, max_depth=20, max_features=0.6, log-target transformation)
+    # Model 3: Random Forest Regressor (350 trees, max_depth=20, max_features=0.6, fold-safe BrandMedianEncoder + log-target transformation)
     rf_raw_pipeline = Pipeline([
+        ('brand_enc', BrandMedianEncoder(target_is_log=True)),
         ('prep', tree_preprocessor),
         ('model', RandomForestRegressor(
             n_estimators=350,
@@ -139,8 +144,9 @@ def train_and_benchmark(
         inverse_func=np.expm1
     )
 
-    # Model 4: Gradient Boosting Regressor (Huber Loss, 350 trees, learning_rate=0.045, max_depth=6, subsample=0.85)
+    # Model 4: Gradient Boosting Regressor (Huber Loss, 350 trees, learning_rate=0.045, max_depth=6, subsample=0.85, fold-safe BrandMedianEncoder)
     gbr_raw_pipeline = Pipeline([
+        ('brand_enc', BrandMedianEncoder(target_is_log=True)),
         ('prep', tree_preprocessor),
         ('model', GradientBoostingRegressor(
             loss='huber',
@@ -191,7 +197,10 @@ def train_and_benchmark(
             "cv_rmse_mean": cv_rmse_mean,
             "cv_rmse_std": cv_rmse_std,
             "cv_r2_mean": cv_r2_mean,
-            "cv_r2_std": cv_r2_std
+            "cv_r2_std": cv_r2_std,
+            "fold_mae": [float(-s) for s in scores['test_mae']],
+            "fold_rmse": [float(-s) for s in scores['test_rmse']],
+            "fold_r2": [float(s) for s in scores['test_r2']],
         }
         print(f"  {model_name}: CV MAE = RM {cv_mae_mean:,.2f} (+/- {cv_mae_std:,.2f}), R2 = {cv_r2_mean:.4f}")
 
@@ -207,12 +216,16 @@ def train_and_benchmark(
         mae = float(mean_absolute_error(y_test, y_pred))
         rmse = float(np.sqrt(mean_squared_error(y_test, y_pred)))
         r2 = float(r2_score(y_test, y_pred))
+        medae = float(np.median(np.abs(y_test - y_pred)))
+        mape = float(mean_absolute_percentage_error(y_test, y_pred) * 100.0)
         gen_gap = float(mae - cv_results[model_name]["cv_mae_mean"])
 
         test_results[model_name] = {
             "test_mae": mae,
             "test_rmse": rmse,
             "test_r2": r2,
+            "test_medae": medae,
+            "test_mape": mape,
             "generalization_gap_mae": gen_gap
         }
         print(f"  {model_name}: Test MAE = RM {mae:,.2f}, RMSE = RM {rmse:,.2f}, Test R2 = {r2:.4f}")
@@ -297,9 +310,14 @@ def train_and_benchmark(
             "cv_rmse_std": cv_results[m_name]["cv_rmse_std"],
             "cv_r2": cv_results[m_name]["cv_r2_mean"],
             "cv_r2_std": cv_results[m_name]["cv_r2_std"],
+            "fold_mae": cv_results[m_name]["fold_mae"],
+            "fold_rmse": cv_results[m_name]["fold_rmse"],
+            "fold_r2": cv_results[m_name]["fold_r2"],
             "test_mae": test_results[m_name]["test_mae"],
             "test_rmse": test_results[m_name]["test_rmse"],
             "test_r2": test_results[m_name]["test_r2"],
+            "test_medae": test_results[m_name]["test_medae"],
+            "test_mape": test_results[m_name]["test_mape"],
             "generalization_gap": test_results[m_name]["generalization_gap_mae"],
             "is_selected": (m_name == selected_model_name)
         })
@@ -432,9 +450,14 @@ def train_and_benchmark(
             "cv_rmse_std": m_cv.get("cv_rmse_std"),
             "cv_r2": m_cv.get("cv_r2_mean"),
             "cv_r2_std": m_cv.get("cv_r2_std"),
+            "fold_mae": m_cv.get("fold_mae", []),
+            "fold_rmse": m_cv.get("fold_rmse", []),
+            "fold_r2": m_cv.get("fold_r2", []),
             "test_mae": m_test.get("test_mae"),
             "test_rmse": m_test.get("test_rmse"),
             "test_r2": m_test.get("test_r2"),
+            "test_medae": m_test.get("test_medae"),
+            "test_mape": m_test.get("test_mape"),
             "generalization_gap": m_test.get("generalization_gap_mae"),
             "is_champion": is_champ,
             "is_active": is_champ,

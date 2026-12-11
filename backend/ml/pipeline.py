@@ -7,10 +7,51 @@ import re
 import numpy as np
 import pandas as pd
 from typing import Tuple, Dict, Any, List
+from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.pipeline import Pipeline
 from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import StandardScaler, OneHotEncoder
 from sklearn.impute import SimpleImputer
+
+
+class BrandMedianEncoder(BaseEstimator, TransformerMixin):
+    """
+    Leakage-free fold-safe Brand Median price encoder.
+    Fits brand-level median prices strictly on the active training fold's target
+    and maps unseen brands to the training fold's global median price.
+    When nested inside TransformedTargetRegressor(func=log1p, inverse_func=expm1),
+    target_is_log=True converts log1p(y) back to Ringgit Malaysia (RM) before
+    computing medians so the feature scale remains interpretable in RM.
+    """
+
+    def __init__(
+        self,
+        brand_col: str = "Brand",
+        out_col: str = "Brand_Median",
+        target_is_log: bool = True,
+    ):
+        self.brand_col = brand_col
+        self.out_col = out_col
+        self.target_is_log = target_is_log
+
+    def fit(self, X: pd.DataFrame, y: Any = None):
+        if y is None:
+            raise ValueError("BrandMedianEncoder requires target values y during fit().")
+        y_arr = np.asarray(y, dtype=float)
+        if self.target_is_log:
+            y_arr = np.expm1(y_arr)
+        brands = X[self.brand_col].reset_index(drop=True)
+        y_series = pd.Series(y_arr).reset_index(drop=True)
+        self.brand_medians_ = y_series.groupby(brands).median().to_dict()
+        self.global_median_ = float(np.median(y_arr))
+        return self
+
+    def transform(self, X: pd.DataFrame) -> pd.DataFrame:
+        X_out = X.copy()
+        X_out[self.out_col] = (
+            X_out[self.brand_col].map(self.brand_medians_).fillna(self.global_median_)
+        )
+        return X_out
 
 
 def clean_currency_to_float(val: Any) -> float:

@@ -1,0 +1,1562 @@
+{
+  "dataset": {
+    "raw_rows": 2500,
+    "clean_rows": 2483,
+    "retention_pct": 99.32,
+    "typos_removed": 17,
+    "duplicates_removed": 0,
+    "models_recovered": 207,
+    "train_rows": 1986,
+    "test_rows": 497,
+    "unique_brands": 37,
+    "unique_models": 213,
+    "unique_states": 15,
+    "year_min": 2008,
+    "year_max": 2023
+  },
+  "descriptive": {
+    "numerical": [
+      {
+        "variable": "List_Price",
+        "count": 2483,
+        "missing": 0,
+        "mean": 103356.1014901329,
+        "std": 98281.70457872743,
+        "min": 10300.0,
+        "q25": 47450.0,
+        "median": 68400.0,
+        "q75": 118100.0,
+        "max": 1166900.0,
+        "iqr": 70650.0,
+        "skewness": 3.0870054510728706,
+        "kurtosis": 15.872636403125515
+      },
+      {
+        "variable": "Mileage",
+        "count": 2483,
+        "missing": 0,
+        "mean": 112732.94844945631,
+        "std": 63098.42465756558,
+        "min": 2500.0,
+        "q25": 67000.0,
+        "median": 97500.0,
+        "q75": 158000.0,
+        "max": 251500.0,
+        "iqr": 91000.0,
+        "skewness": 0.5030747968844688,
+        "kurtosis": -0.7093409148563676
+      },
+      {
+        "variable": "Vehicle_Age",
+        "count": 2483,
+        "missing": 0,
+        "mean": 7.121224325412807,
+        "std": 2.631896296140578,
+        "min": 1.0,
+        "q25": 5.0,
+        "median": 7.0,
+        "q75": 9.0,
+        "max": 16.0,
+        "iqr": 4.0,
+        "skewness": -0.2794334797664966,
+        "kurtosis": -0.5949111884154181
+      },
+      {
+        "variable": "Engine_Size",
+        "count": 2419,
+        "missing": 64,
+        "mean": 2.0516329061595697,
+        "std": 0.6162068960997911,
+        "min": 1.0,
+        "q25": 1.6,
+        "median": 2.0,
+        "q75": 2.3,
+        "max": 5.7,
+        "iqr": 0.6999999999999997,
+        "skewness": 2.0857407434003794,
+        "kurtosis": 7.146154711534731
+      },
+      {
+        "variable": "Mileage_Per_Year",
+        "count": 2483,
+        "missing": 0,
+        "mean": 19810.52306221992,
+        "std": 20084.540290439265,
+        "min": 833.3333333333334,
+        "q25": 9062.5,
+        "median": 13611.111111111111,
+        "q75": 23940.972222222223,
+        "max": 238500.0,
+        "iqr": 14878.472222222223,
+        "skewness": 4.0761822203180405,
+        "kurtosis": 27.79822006440747
+      }
+    ],
+    "price_tiers": [
+      {
+        "tier": "< RM 50,000 (Budget)",
+        "count": 737,
+        "pct": 29.681836488119213,
+        "median_price": 37100.0
+      },
+      {
+        "tier": "RM 50,000\u201399,999 (Mid-Range)",
+        "count": 981,
+        "pct": 39.508658880386626,
+        "median_price": 67700.0
+      },
+      {
+        "tier": "RM 100,000\u2013199,999 (Premium)",
+        "count": 462,
+        "pct": 18.60652436568667,
+        "median_price": 135950.0
+      },
+      {
+        "tier": ">= RM 200,000 (Luxury)",
+        "count": 303,
+        "pct": 12.20298026580749,
+        "median_price": 281700.0
+      }
+    ],
+    "age_cohorts": [
+      {
+        "cohort": "1\u20133 Years (Recent)",
+        "count": 283,
+        "pct": 11.39750302053967,
+        "mean_price": 202978.09187279153,
+        "median_price": 182200.0
+      },
+      {
+        "cohort": "4\u20136 Years (Mid-Life)",
+        "count": 693,
+        "pct": 27.90978654853,
+        "mean_price": 132299.8556998557,
+        "median_price": 96600.0
+      },
+      {
+        "cohort": "7\u20139 Years (Mature)",
+        "count": 991,
+        "pct": 39.91139750302054,
+        "mean_price": 82479.81836528759,
+        "median_price": 64700.0
+      },
+      {
+        "cohort": "10\u201316 Years (Older)",
+        "count": 516,
+        "pct": 20.781312927909788,
+        "mean_price": 49940.11627906977,
+        "median_price": 45450.0
+      }
+    ],
+    "body_types": [
+      {
+        "body_type": "Sedan",
+        "count": 1134,
+        "pct": 45.67055980668546,
+        "median_price": 62200.0
+      },
+      {
+        "body_type": "SUV",
+        "count": 756,
+        "pct": 30.447039871123643,
+        "median_price": 77350.0
+      },
+      {
+        "body_type": "MPV",
+        "count": 247,
+        "pct": 9.947643979057592,
+        "median_price": 158600.0
+      },
+      {
+        "body_type": "Hatchback",
+        "count": 204,
+        "pct": 8.215867901731775,
+        "median_price": 45400.0
+      },
+      {
+        "body_type": "Coupe",
+        "count": 104,
+        "pct": 4.18848167539267,
+        "median_price": 128500.0
+      },
+      {
+        "body_type": "Pickup",
+        "count": 38,
+        "pct": 1.5304067660088603,
+        "median_price": 72400.0
+      }
+    ],
+    "luxury_breakdown": {
+      "luxury_count": 756,
+      "luxury_pct": 30.447039871123643,
+      "luxury_median_price": 111850.0,
+      "mass_count": 1727,
+      "mass_pct": 69.55296012887636,
+      "mass_median_price": 59100.0
+    }
+  },
+  "statistics": {
+    "assumptions_normality": [
+      {
+        "variable": "List_Price",
+        "n": 2483,
+        "shapiro_w": 0.6965843277774445,
+        "shapiro_p": 4.099777380725586e-55,
+        "dagostino_k2": 1720.7008408019917,
+        "dagostino_p": 0.0,
+        "skewness": 3.0870054510728706,
+        "kurtosis": 15.872636403125515
+      },
+      {
+        "variable": "Mileage",
+        "n": 2483,
+        "shapiro_w": 0.9510170799309746,
+        "shapiro_p": 4.765326209317741e-28,
+        "dagostino_k2": 229.70098639507063,
+        "dagostino_p": 1.3214920671977557e-50,
+        "skewness": 0.5030747968844688,
+        "kurtosis": -0.7093409148563676
+      },
+      {
+        "variable": "Vehicle_Age",
+        "n": 2483,
+        "shapiro_w": 0.9672162147623375,
+        "shapiro_p": 2.3492038455525912e-23,
+        "dagostino_k2": 108.80855735717694,
+        "dagostino_p": 2.3578815161966965e-24,
+        "skewness": -0.2794334797664966,
+        "kurtosis": -0.5949111884154181
+      },
+      {
+        "variable": "Engine_Size",
+        "n": 2419,
+        "shapiro_w": 0.8155486800245019,
+        "shapiro_p": 2.4936510239925338e-46,
+        "dagostino_k2": 1105.8171466953431,
+        "dagostino_p": 7.496483649706627e-241,
+        "skewness": 2.0857407434003794,
+        "kurtosis": 7.146154711534731
+      },
+      {
+        "variable": "Mileage_Per_Year",
+        "n": 2483,
+        "shapiro_w": 0.6557864726247292,
+        "shapiro_p": 2.4607911651637978e-57,
+        "dagostino_k2": 2192.4541321330007,
+        "dagostino_p": 0.0,
+        "skewness": 4.0761822203180405,
+        "kurtosis": 27.79822006440747
+      },
+      {
+        "variable": "log10(List_Price)",
+        "n": 2483,
+        "shapiro_w": 0.9785115649989287,
+        "shapiro_p": 6.544945072737035e-19,
+        "dagostino_k2": 94.28622024566378,
+        "dagostino_p": 3.357433457117308e-21,
+        "skewness": 0.503340770234787,
+        "kurtosis": 0.001900969284160503
+      }
+    ],
+    "levene_median_F": 7.997162384184232,
+    "levene_median_p": 0.004722664711900794,
+    "levene_mean_F": 14.78301766765472,
+    "levene_mean_p": 0.0001236504959719092,
+    "welch_ttest": {
+      "auto_n": 1828,
+      "manual_n": 655,
+      "auto_mean": 107218.65426695843,
+      "auto_std": 102012.66578876259,
+      "auto_median": 70500.0,
+      "manual_mean": 92576.3358778626,
+      "manual_std": 86187.97218431823,
+      "manual_median": 62700.0,
+      "mean_diff": 14642.318389095832,
+      "ci95_low": 6545.886006201812,
+      "ci95_high": 22738.75077198985,
+      "t_stat": 3.5477485745190576,
+      "df": 1353.3065312595086,
+      "p_value": 0.000401816981446125,
+      "cohens_d": 0.14927534989244365,
+      "mann_whitney_u": 652335.0,
+      "mann_whitney_p": 0.0006526425357652794,
+      "rank_biserial_r": 0.08964036948569332
+    },
+    "kruskal_wallis": {
+      "state_H": 27.270880397243413,
+      "state_p": 0.017749914492656012,
+      "state_eps2": 0.0053771800637128905,
+      "brand_H": 1161.6772557825343,
+      "brand_p": 1.569427963347909e-220,
+      "brand_eps2": 0.460211470066449,
+      "body_H": 361.38246574360636,
+      "body_p": 6.196754886789864e-76,
+      "body_eps2": 0.14387665149116122
+    },
+    "correlations": [
+      {
+        "feature": "Vehicle_Age",
+        "n": 2483,
+        "pearson_r": -0.4598905145534406,
+        "ci95_low": -0.4903563972547304,
+        "ci95_high": -0.42830203225384755,
+        "pearson_p": 3.3440520783261365e-130,
+        "spearman_rho": -0.4886300295775892,
+        "spearman_p": 3.4920761112082777e-149
+      },
+      {
+        "feature": "Engine_Size",
+        "n": 2419,
+        "pearson_r": 0.5477598642393997,
+        "ci95_low": 0.5192412766719482,
+        "ci95_high": 0.5750599141011411,
+        "pearson_p": 1.7441612956811879e-189,
+        "spearman_rho": 0.4938794423773988,
+        "spearman_p": 5.852704488462202e-149
+      },
+      {
+        "feature": "Mileage_Per_Year",
+        "n": 2483,
+        "pearson_r": 0.1835501324486288,
+        "ci95_low": 0.1452622480798471,
+        "ci95_high": 0.22128908335034686,
+        "pearson_p": 2.9687358420887596e-20,
+        "spearman_rho": 0.17357414854543346,
+        "spearman_p": 3.0122232883917747e-18
+      },
+      {
+        "feature": "Mileage",
+        "n": 2483,
+        "pearson_r": -0.03551546666317059,
+        "ci95_low": -0.0747477549011284,
+        "ci95_high": 0.0038265947977587354,
+        "pearson_p": 0.07682840359476788,
+        "spearman_rho": -0.04725483843893292,
+        "spearman_p": 0.01853144525980042
+      }
+    ],
+    "vif": [
+      {
+        "predictor": "const",
+        "vif": 31.67360527602377
+      },
+      {
+        "predictor": "Mileage",
+        "vif": 2.072431022385104
+      },
+      {
+        "predictor": "Vehicle_Age",
+        "vif": 1.9423737417141977
+      },
+      {
+        "predictor": "Engine_Size",
+        "vif": 1.021418749557284
+      },
+      {
+        "predictor": "Mileage_Per_Year",
+        "vif": 2.8857669624425615
+      }
+    ]
+  },
+  "phase1_benchmark": [
+    {
+      "model": "Simple Linear Regression (Baseline)",
+      "cv_mae": 65207.05804523645,
+      "cv_mae_std": 2487.6845136737934,
+      "cv_rmse": 97482.1313053846,
+      "cv_rmse_std": 10288.906024651393,
+      "cv_r2": -0.004948676206532587,
+      "cv_r2_std": 0.006895200052258664,
+      "fold_mae": [
+        63102.85590650186,
+        66561.80001386741,
+        64993.130586840605,
+        62212.399177665175,
+        69165.10454130718
+      ],
+      "fold_rmse": [
+        90076.64536910104,
+        92008.57038971302,
+        97195.11265187593,
+        90690.71407473521,
+        117439.61404149774
+      ],
+      "fold_r2": [
+        0.0022081543491753175,
+        -0.015817894990316717,
+        0.0018578000078589563,
+        -0.0035593985603044054,
+        -0.009432041839076089
+      ],
+      "test_mae": 67360.3245406403,
+      "test_rmse": 99506.90920406664,
+      "test_r2": 0.0026201812373505273,
+      "test_medae": 51277.58306754187,
+      "test_mape": 96.25030716041303,
+      "test_max_error": 513340.3259189816,
+      "generalization_gap": 2153.2664954038482,
+      "is_selected": false
+    },
+    {
+      "model": "Ridge Regression",
+      "cv_mae": 32386.455634917784,
+      "cv_mae_std": 3781.1234093655044,
+      "cv_rmse": 55069.97707892789,
+      "cv_rmse_std": 12771.442325334821,
+      "cv_r2": 0.6814236020368798,
+      "cv_r2_std": 0.08142993906435717,
+      "fold_mae": [
+        30038.626930752966,
+        33118.83113682312,
+        32054.51799739019,
+        27728.568260084907,
+        38991.733849537726
+      ],
+      "fold_rmse": [
+        44363.896958436206,
+        53254.80035445759,
+        50002.69564484126,
+        47781.98896503307,
+        79946.50347187133
+      ],
+      "fold_r2": [
+        0.7579668135081474,
+        0.6596883509341027,
+        0.7358258018084834,
+        0.7214225959763236,
+        0.5322144479573412
+      ],
+      "test_mae": 31883.304587342984,
+      "test_rmse": 50233.364103132335,
+      "test_r2": 0.7458216067607278,
+      "test_medae": 18436.086972714736,
+      "test_mape": 43.530639479560634,
+      "test_max_error": 255320.23571630183,
+      "generalization_gap": -503.15104757480003,
+      "is_selected": false
+    },
+    {
+      "model": "Random Forest Regressor",
+      "cv_mae": 22909.584837301183,
+      "cv_mae_std": 2696.214838539202,
+      "cv_rmse": 44638.16003585995,
+      "cv_rmse_std": 10987.797203657152,
+      "cv_r2": 0.7899770548907907,
+      "cv_r2_std": 0.06061044173029905,
+      "fold_mae": [
+        23019.98101771081,
+        23562.42954093906,
+        22262.220543057956,
+        18639.539911947693,
+        27063.753172850393
+      ],
+      "fold_rmse": [
+        41469.91824875745,
+        41778.10355202549,
+        37958.6731879716,
+        35824.96137831573,
+        66159.1438122295
+      ],
+      "fold_r2": [
+        0.7885138646026257,
+        0.7905613944302159,
+        0.8477611096863501,
+        0.8434010299293588,
+        0.6796478758054036
+      ],
+      "test_mae": 21663.88734933869,
+      "test_rmse": 40902.40919723588,
+      "test_r2": 0.8314798328695958,
+      "test_medae": 8574.889134379177,
+      "test_mape": 27.909660357658616,
+      "test_max_error": 249551.44285714283,
+      "generalization_gap": -1245.697487962494,
+      "is_selected": false
+    },
+    {
+      "model": "Gradient Boosting Regressor",
+      "cv_mae": 22072.068801953174,
+      "cv_mae_std": 2208.9526613252806,
+      "cv_rmse": 42743.578423857514,
+      "cv_rmse_std": 10566.788848253484,
+      "cv_r2": 0.8079276678322989,
+      "cv_r2_std": 0.05479109603624238,
+      "fold_mae": [
+        21244.033398084463,
+        22531.605534428116,
+        22107.220513255306,
+        18815.02011740839,
+        25662.464446589576
+      ],
+      "fold_rmse": [
+        37087.0527794986,
+        40209.248783761526,
+        37102.122446601665,
+        35653.064558287806,
+        63666.403551138
+      ],
+      "fold_r2": [
+        0.8308546015563605,
+        0.8059957640845419,
+        0.8545542380520604,
+        0.844900223917725,
+        0.7033335115508066
+      ],
+      "test_mae": 21821.651863546613,
+      "test_rmse": 40731.89842322877,
+      "test_r2": 0.8328819317491432,
+      "test_medae": 10684.662790245282,
+      "test_mape": 28.857707138956286,
+      "test_max_error": 223278.0385940909,
+      "generalization_gap": -250.4169384065608,
+      "is_selected": true
+    }
+  ],
+  "phase2_benchmark": [
+    {
+      "model": "Simple Linear Regression (Baseline)",
+      "cv_mae": 51716.014935291096,
+      "cv_mae_std": 3269.0325146364185,
+      "cv_rmse": 90333.64121509928,
+      "cv_rmse_std": 10396.04077312273,
+      "cv_r2": 0.1383901043309425,
+      "cv_r2_std": 0.026827068441225527,
+      "fold_mae": [
+        49261.598696868234,
+        50927.304639455615,
+        52623.63782775944,
+        48234.27339877498,
+        57533.2601135972
+      ],
+      "fold_rmse": [
+        83007.46310747841,
+        83672.50153112509,
+        92473.29678465216,
+        82700.5004074353,
+        109814.44424480543
+      ],
+      "fold_r2": [
+        0.15267538130986713,
+        0.15991196365812854,
+        0.09648317462273759,
+        0.16548583165961273,
+        0.11739417040436662
+      ],
+      "test_mae": 53280.8676415452,
+      "test_rmse": 92035.3237607565,
+      "test_r2": 0.14677574741008792,
+      "test_medae": 27284.462014398887,
+      "test_mape": 58.082329494300645,
+      "test_max_error": 485594.8699942367,
+      "generalization_gap": 1564.8527062541034,
+      "is_selected": false
+    },
+    {
+      "model": "Ridge Regression",
+      "cv_mae": 21931.416409175075,
+      "cv_mae_std": 2955.2759761108496,
+      "cv_rmse": 46512.69806658361,
+      "cv_rmse_std": 13719.668375115582,
+      "cv_r2": 0.7705191113649903,
+      "cv_r2_std": 0.08887472050186071,
+      "fold_mae": [
+        20525.01759529272,
+        22729.696527516582,
+        20776.003746725437,
+        18444.940344745173,
+        27181.423831595454
+      ],
+      "fold_rmse": [
+        38119.6974269841,
+        46805.09733813371,
+        38608.292268420075,
+        36075.31571826268,
+        72955.08758111746
+      ],
+      "fold_r2": [
+        0.8213041641267982,
+        0.7371272313933812,
+        0.8425057339692122,
+        0.8412046719399454,
+        0.6104537553956144
+      ],
+      "test_mae": 20929.519390116566,
+      "test_rmse": 39952.841340559076,
+      "test_r2": 0.8392135509235505,
+      "test_medae": 8357.64799192849,
+      "test_mape": 22.776677190788295,
+      "test_max_error": 224038.84926912864,
+      "generalization_gap": -1001.8970190585096,
+      "is_selected": false
+    },
+    {
+      "model": "Random Forest Regressor",
+      "cv_mae": 19207.73222428694,
+      "cv_mae_std": 2758.156082288742,
+      "cv_rmse": 40801.40649251281,
+      "cv_rmse_std": 10494.928612929227,
+      "cv_r2": 0.8252154473208728,
+      "cv_r2_std": 0.05244686081532476,
+      "fold_mae": [
+        18223.134340526765,
+        19134.52203060195,
+        19427.34881489559,
+        15345.30848188044,
+        23908.34745352997
+      ],
+      "fold_rmse": [
+        35405.96462127238,
+        37486.576380896026,
+        37654.140689788765,
+        32060.25960339885,
+        61400.09116720804
+      ],
+      "fold_r2": [
+        0.8458411702461877,
+        0.8313793144644395,
+        0.8501940564603128,
+        0.8745844147750644,
+        0.72407828065836
+      ],
+      "test_mae": 18194.295283558124,
+      "test_rmse": 37945.333752644794,
+      "test_r2": 0.8549656553389611,
+      "test_medae": 6319.368394877616,
+      "test_mape": 20.877435523172146,
+      "test_max_error": 225816.7408697548,
+      "generalization_gap": -1013.4369407288177,
+      "is_selected": true
+    },
+    {
+      "model": "Gradient Boosting Regressor",
+      "cv_mae": 19465.515568381343,
+      "cv_mae_std": 2938.5137287773555,
+      "cv_rmse": 42119.52735023126,
+      "cv_rmse_std": 11598.303501564385,
+      "cv_r2": 0.8133677927401448,
+      "cv_r2_std": 0.06284932423393068,
+      "fold_mae": [
+        18945.734242858394,
+        18966.65352705692,
+        19693.908499256726,
+        15262.224346886387,
+        24459.057225848297
+      ],
+      "fold_rmse": [
+        37513.62169336468,
+        37609.641990085714,
+        38840.41491662534,
+        31832.43489677861,
+        64801.52325430199
+      ],
+      "fold_r2": [
+        0.8269412622969321,
+        0.8302703590970237,
+        0.8406062516661728,
+        0.8763605231539522,
+        0.6926605674866436
+      ],
+      "test_mae": 18523.498415168942,
+      "test_rmse": 37975.118754978655,
+      "test_r2": 0.8547378779925194,
+      "test_medae": 6072.204640103737,
+      "test_mape": 20.935378585155657,
+      "test_max_error": 224054.65275578096,
+      "generalization_gap": -942.0171532124004,
+      "is_selected": false
+    }
+  ],
+  "ablation": [
+    {
+      "stage": "Stage 1: Midterm 8-Feat, Raw Target (GBR 150, lr=0.1, d=5)",
+      "cv_mae": 22072.068801953174,
+      "cv_mae_std": 2208.9526613252806,
+      "cv_rmse": 42743.578423857514,
+      "cv_r2": 0.8079276678322989
+    },
+    {
+      "stage": "Stage 2: 8-Feat + log1p/expm1 Target (GBR 150, lr=0.1, d=5)",
+      "cv_mae": 21803.04640560447,
+      "cv_mae_std": 2616.082736994265,
+      "cv_rmse": 44600.65844873173,
+      "cv_r2": 0.7899308173985726
+    },
+    {
+      "stage": "Stage 3: 15-Feat + log1p (RF Default Midterm Config 100/d=15)",
+      "cv_mae": 20570.785017759554,
+      "cv_mae_std": 2906.101964398011,
+      "cv_rmse": 42911.1957322725,
+      "cv_r2": 0.8067997675412473
+    },
+    {
+      "stage": "Stage 4: 15-Feat + log1p + Tuned Champion (RF 350, d=20, mf=0.6)",
+      "cv_mae": 19207.73222428694,
+      "cv_mae_std": 2758.156082288742,
+      "cv_rmse": 40801.40649251281,
+      "cv_r2": 0.8252154473208728
+    }
+  ],
+  "tuning_grid": [
+    {
+      "family": "Ridge Regression",
+      "config": "alpha=0.1",
+      "cv_mae": 21035.639528600972,
+      "cv_mae_std": 3154.749809383973,
+      "cv_rmse": 46099.46284454763,
+      "cv_r2": 0.7735444124541789,
+      "selected": false
+    },
+    {
+      "family": "Ridge Regression",
+      "config": "alpha=1.0",
+      "cv_mae": 21931.416409175075,
+      "cv_mae_std": 2955.2759761108496,
+      "cv_rmse": 46512.69806658361,
+      "cv_r2": 0.7705191113649903,
+      "selected": true
+    },
+    {
+      "family": "Ridge Regression",
+      "config": "alpha=10.0",
+      "cv_mae": 25325.812391413772,
+      "cv_mae_std": 2787.91107750611,
+      "cv_rmse": 51496.96898417566,
+      "cv_r2": 0.7206346555341446,
+      "selected": false
+    },
+    {
+      "family": "Ridge Regression",
+      "config": "alpha=100.0",
+      "cv_mae": 30315.324864005896,
+      "cv_mae_std": 2965.5620576292504,
+      "cv_rmse": 58895.4935249284,
+      "cv_r2": 0.6315193725354126,
+      "selected": false
+    },
+    {
+      "family": "Random Forest Regressor",
+      "config": "n=100, depth=15, max_feat=1.0, split=5, leaf=2",
+      "cv_mae": 20570.785017759554,
+      "cv_mae_std": 2906.101964398011,
+      "cv_rmse": 42911.1957322725,
+      "cv_r2": 0.8067997675412473,
+      "selected": false
+    },
+    {
+      "family": "Random Forest Regressor",
+      "config": "n=200, depth=15, max_feat=0.8, split=2, leaf=1",
+      "cv_mae": 19573.53338792603,
+      "cv_mae_std": 2570.5235712929425,
+      "cv_rmse": 41077.39915661032,
+      "cv_r2": 0.8228402891711569,
+      "selected": false
+    },
+    {
+      "family": "Random Forest Regressor",
+      "config": "n=350, depth=20, max_feat=0.6, split=2, leaf=1",
+      "cv_mae": 19207.73222428694,
+      "cv_mae_std": 2758.156082288742,
+      "cv_rmse": 40801.40649251281,
+      "cv_r2": 0.8252154473208728,
+      "selected": true
+    },
+    {
+      "family": "Random Forest Regressor",
+      "config": "n=350, depth=None, max_feat=0.6, split=2, leaf=1",
+      "cv_mae": 19168.28425884787,
+      "cv_mae_std": 2752.165159501936,
+      "cv_rmse": 40849.42497220773,
+      "cv_r2": 0.8248195962815718,
+      "selected": false
+    },
+    {
+      "family": "Gradient Boosting Regressor",
+      "config": "loss=squared_error, n=150, lr=0.1, depth=5, sub=1.0",
+      "cv_mae": 20574.566826476388,
+      "cv_mae_std": 2708.1549166931272,
+      "cv_rmse": 42623.29195040601,
+      "cv_r2": 0.8092103458710367,
+      "selected": false
+    },
+    {
+      "family": "Gradient Boosting Regressor",
+      "config": "loss=huber, n=250, lr=0.05, depth=5, sub=0.85",
+      "cv_mae": 20196.672351361598,
+      "cv_mae_std": 2640.096678419334,
+      "cv_rmse": 42056.791588256565,
+      "cv_r2": 0.8140879956839173,
+      "selected": false
+    },
+    {
+      "family": "Gradient Boosting Regressor",
+      "config": "loss=huber, n=350, lr=0.045, depth=6, sub=0.85",
+      "cv_mae": 19465.515568381343,
+      "cv_mae_std": 2938.5137287773555,
+      "cv_rmse": 42119.52735023126,
+      "cv_r2": 0.8133677927401448,
+      "selected": true
+    },
+    {
+      "family": "Gradient Boosting Regressor",
+      "config": "loss=huber, n=350, lr=0.03, depth=6, sub=0.85",
+      "cv_mae": 19864.957210466655,
+      "cv_mae_std": 3006.2512949715674,
+      "cv_rmse": 42482.89221940737,
+      "cv_r2": 0.8101089710379761,
+      "selected": false
+    }
+  ],
+  "error_analysis": {
+    "summary": {
+      "n_test": 497,
+      "mean_residual": 4638.051921646385,
+      "median_residual": 41.74405776949425,
+      "std_residual": 37698.75830883706,
+      "residual_skew": 2.030575058729507,
+      "residual_kurtosis": 11.92157690174248,
+      "mae": 18194.295283558124,
+      "medae": 6319.368394877616,
+      "rmse": 37945.333752644794,
+      "mape": 20.877435523172146,
+      "median_ape": 8.523560579314406,
+      "within_10k_pct": 64.7887323943662,
+      "within_20k_pct": 78.26961770623743,
+      "within_15pct": 72.23340040241449,
+      "within_25pct": 83.90342052313883,
+      "underestimated_count": 249,
+      "underestimated_pct": 50.10060362173038,
+      "overestimated_count": 248,
+      "overestimated_pct": 49.899396378269614
+    },
+    "top10_outliers": [
+      {
+        "index": 1864,
+        "brand": "Renault",
+        "model": "Renault Clio 1.6 RS",
+        "year": 2020,
+        "mileage": 127500.0,
+        "actual_price": 284200.0,
+        "predicted_price": 58383.25913024519,
+        "residual": 225816.7408697548,
+        "abs_error": 225816.7408697548,
+        "ape": 79.45698130533245,
+        "description": "2020 Renault Clio 1.6 RS (M) - Black Full Service Record"
+      },
+      {
+        "index": 1210,
+        "brand": "Chevrolet",
+        "model": "Chevrolet Colorado 2.8 High Country",
+        "year": 2015,
+        "mileage": 224500.0,
+        "actual_price": 273700.0,
+        "predicted_price": 51467.25567870595,
+        "residual": 222232.74432129404,
+        "abs_error": 222232.74432129404,
+        "ape": 81.19574144000514,
+        "description": "2015 Chevrolet Colorado 2.8 High Country (M) - Dark Blue Full Service Record"
+      },
+      {
+        "index": 1068,
+        "brand": "Land Rover",
+        "model": "Land Rover Range Rover Sport",
+        "year": 2017,
+        "mileage": 183500.0,
+        "actual_price": 490500.0,
+        "predicted_price": 280415.07840853464,
+        "residual": 210084.92159146536,
+        "abs_error": 210084.92159146536,
+        "ape": 42.83076892792362,
+        "description": "2017 Land Rover Range Rover Sport 5.0 SVR SUV - FACELIFT 575BHP 1YR Warranty No Processing"
+      },
+      {
+        "index": 1915,
+        "brand": "Jeep",
+        "model": "Jeep Grand Cherokee 3.6",
+        "year": 2022,
+        "mileage": 114500.0,
+        "actual_price": 268900.0,
+        "predicted_price": 84354.19717505902,
+        "residual": 184545.802824941,
+        "abs_error": 184545.802824941,
+        "ape": 68.62990064148048,
+        "description": "2022 Jeep Grand Cherokee 3.6 (M) - Grey Full Service Record"
+      },
+      {
+        "index": 1178,
+        "brand": "Land Rover",
+        "model": "Land Rover Range",
+        "year": 2018,
+        "mileage": 198500.0,
+        "actual_price": 221800.0,
+        "predicted_price": 391073.2335342718,
+        "residual": -169273.23353427183,
+        "abs_error": 169273.23353427183,
+        "ape": 76.3179592129269,
+        "description": "2018 Land Rover Range Rover 3.0 P400 Vogue SE SUV - VOGUE DIESEL WTY 2025 ,CRYSTAL BLACK I"
+      },
+      {
+        "index": 416,
+        "brand": "Renault",
+        "model": "Renault Megane 2.0 RS",
+        "year": 2019,
+        "mileage": 154500.0,
+        "actual_price": 234900.0,
+        "predicted_price": 67412.30325141773,
+        "residual": 167487.69674858227,
+        "abs_error": 167487.69674858227,
+        "ape": 71.30170146810654,
+        "description": "2019 Renault Megane 2.0 RS (M) - Grey Full Service Record"
+      },
+      {
+        "index": 25,
+        "brand": "Chery",
+        "model": "Chery Omoda 5 1.5",
+        "year": 2018,
+        "mileage": 67500.0,
+        "actual_price": 239400.0,
+        "predicted_price": 73741.35902457438,
+        "residual": 165658.6409754256,
+        "abs_error": 165658.6409754256,
+        "ape": 69.19742730803074,
+        "description": "2018 Chery Omoda 5 1.5 (M) - Black Full Service Record"
+      },
+      {
+        "index": 1310,
+        "brand": "Alfa Romeo",
+        "model": "Alfa Romeo Stelvio 2.0 Super",
+        "year": 2023,
+        "mileage": 67500.0,
+        "actual_price": 221200.0,
+        "predicted_price": 63986.08606173881,
+        "residual": 157213.9139382612,
+        "abs_error": 157213.9139382612,
+        "ape": 71.07319798293905,
+        "description": "2023 Alfa Romeo Stelvio 2.0 Super (M) - Dark Blue Full Service Record"
+      },
+      {
+        "index": 611,
+        "brand": "Land Rover",
+        "model": "Land Rover Range",
+        "year": 2019,
+        "mileage": 22500.0,
+        "actual_price": 546500.0,
+        "predicted_price": 389899.4955881671,
+        "residual": 156600.5044118329,
+        "abs_error": 156600.5044118329,
+        "ape": 28.65517006620913,
+        "description": "2019 Land Rover Range Rover 3.0 SDV6 Vogue SUV - MatrixLight Warranty"
+      },
+      {
+        "index": 2330,
+        "brand": "Renault",
+        "model": "Renault Megane 2.0 RS",
+        "year": 2017,
+        "mileage": 87500.0,
+        "actual_price": 218600.0,
+        "predicted_price": 65868.42915761059,
+        "residual": 152731.57084238942,
+        "abs_error": 152731.57084238942,
+        "ape": 69.86805619505463,
+        "description": "2017 Renault Megane 2.0 RS (M) - Dark Blue Full Service Record"
+      }
+    ]
+  },
+  "interpretation": {
+    "top20_mdi": [
+      {
+        "Feature": "Brand_Median",
+        "RF_Importance": 0.3682226114138676,
+        "RF_Importance_Pct": 36.82226114138676,
+        "GBR_Importance": 0.4709754741786081,
+        "GBR_Importance_Pct": 47.09754741786081
+      },
+      {
+        "Feature": "Age_Squared",
+        "RF_Importance": 0.08361885607760865,
+        "RF_Importance_Pct": 8.361885607760865,
+        "GBR_Importance": 0.08241935885522642,
+        "GBR_Importance_Pct": 8.241935885522642
+      },
+      {
+        "Feature": "Engine_Squared",
+        "RF_Importance": 0.08190718933392997,
+        "RF_Importance_Pct": 8.190718933392997,
+        "GBR_Importance": 0.040952416970772176,
+        "GBR_Importance_Pct": 4.095241697077218
+      },
+      {
+        "Feature": "Vehicle_Age",
+        "RF_Importance": 0.07758629076263916,
+        "RF_Importance_Pct": 7.758629076263916,
+        "GBR_Importance": 0.06902141416545811,
+        "GBR_Importance_Pct": 6.902141416545811
+      },
+      {
+        "Feature": "Log_Age",
+        "RF_Importance": 0.07748806966238123,
+        "RF_Importance_Pct": 7.7488069662381225,
+        "GBR_Importance": 0.08050239050445662,
+        "GBR_Importance_Pct": 8.050239050445661
+      },
+      {
+        "Feature": "Engine_Size",
+        "RF_Importance": 0.06324058318127691,
+        "RF_Importance_Pct": 6.324058318127691,
+        "GBR_Importance": 0.05138988789043578,
+        "GBR_Importance_Pct": 5.138988789043578
+      },
+      {
+        "Feature": "Mileage_Per_Year",
+        "RF_Importance": 0.021044479450080845,
+        "RF_Importance_Pct": 2.1044479450080846,
+        "GBR_Importance": 0.011268773451436828,
+        "GBR_Importance_Pct": 1.1268773451436829
+      },
+      {
+        "Feature": "Mileage",
+        "RF_Importance": 0.018410787728913965,
+        "RF_Importance_Pct": 1.8410787728913964,
+        "GBR_Importance": 0.006807754248675234,
+        "GBR_Importance_Pct": 0.6807754248675234
+      },
+      {
+        "Feature": "Log_Mileage",
+        "RF_Importance": 0.01748119111376669,
+        "RF_Importance_Pct": 1.748119111376669,
+        "GBR_Importance": 0.006899804799638514,
+        "GBR_Importance_Pct": 0.6899804799638514
+      },
+      {
+        "Feature": "Model_Ford MUSTANG",
+        "RF_Importance": 0.01691627137735567,
+        "RF_Importance_Pct": 1.6916271377355672,
+        "GBR_Importance": 0.022257780280617756,
+        "GBR_Importance_Pct": 2.2257780280617756
+      },
+      {
+        "Feature": "Body_Type_Sedan",
+        "RF_Importance": 0.010743600900812155,
+        "RF_Importance_Pct": 1.0743600900812156,
+        "GBR_Importance": 0.014010832672536845,
+        "GBR_Importance_Pct": 1.4010832672536844
+      },
+      {
+        "Feature": "Model_Audi Q7",
+        "RF_Importance": 0.007926748146148271,
+        "RF_Importance_Pct": 0.7926748146148271,
+        "GBR_Importance": 0.0069486878020506605,
+        "GBR_Importance_Pct": 0.694868780205066
+      },
+      {
+        "Feature": "Is_Luxury_0",
+        "RF_Importance": 0.007351996875742037,
+        "RF_Importance_Pct": 0.7351996875742036,
+        "GBR_Importance": 0.002595841001233602,
+        "GBR_Importance_Pct": 0.2595841001233602
+      },
+      {
+        "Feature": "Body_Type_Coupe",
+        "RF_Importance": 0.006858492023353763,
+        "RF_Importance_Pct": 0.6858492023353763,
+        "GBR_Importance": 0.007351795068001056,
+        "GBR_Importance_Pct": 0.7351795068001056
+      },
+      {
+        "Feature": "Is_Luxury_1",
+        "RF_Importance": 0.006759014044072716,
+        "RF_Importance_Pct": 0.6759014044072715,
+        "GBR_Importance": 0.002516673334320143,
+        "GBR_Importance_Pct": 0.2516673334320143
+      },
+      {
+        "Feature": "Body_Type_SUV",
+        "RF_Importance": 0.0051983664731336315,
+        "RF_Importance_Pct": 0.5198366473133631,
+        "GBR_Importance": 0.004857599500812894,
+        "GBR_Importance_Pct": 0.4857599500812894
+      },
+      {
+        "Feature": "State_Kuala Lumpur",
+        "RF_Importance": 0.0034975224848663258,
+        "RF_Importance_Pct": 0.34975224848663256,
+        "GBR_Importance": 0.001651665542566464,
+        "GBR_Importance_Pct": 0.1651665542566464
+      },
+      {
+        "Feature": "Brand_Mercedes-Benz",
+        "RF_Importance": 0.003380693040516341,
+        "RF_Importance_Pct": 0.3380693040516341,
+        "GBR_Importance": 0.0030073777281692925,
+        "GBR_Importance_Pct": 0.30073777281692926
+      },
+      {
+        "Feature": "State_Selangor",
+        "RF_Importance": 0.002900742526198203,
+        "RF_Importance_Pct": 0.2900742526198203,
+        "GBR_Importance": 0.0008962025458788124,
+        "GBR_Importance_Pct": 0.08962025458788124
+      },
+      {
+        "Feature": "Body_Type_MPV",
+        "RF_Importance": 0.0028183557882597854,
+        "RF_Importance_Pct": 0.28183557882597854,
+        "GBR_Importance": 0.0011902657801202534,
+        "GBR_Importance_Pct": 0.11902657801202533
+      }
+    ],
+    "permutation_importance": [
+      {
+        "Raw_Feature": "Brand",
+        "MAE_Increase_Mean_RM": 29142.18437471981,
+        "MAE_Increase_Std_RM": 1046.456178031085
+      },
+      {
+        "Raw_Feature": "Engine_Squared",
+        "MAE_Increase_Mean_RM": 10779.964333942664,
+        "MAE_Increase_Std_RM": 342.1789223650837
+      },
+      {
+        "Raw_Feature": "Age_Squared",
+        "MAE_Increase_Mean_RM": 8457.119106708158,
+        "MAE_Increase_Std_RM": 692.399103984156
+      },
+      {
+        "Raw_Feature": "Engine_Size",
+        "MAE_Increase_Mean_RM": 8273.866889719733,
+        "MAE_Increase_Std_RM": 314.4673861146522
+      },
+      {
+        "Raw_Feature": "Vehicle_Age",
+        "MAE_Increase_Mean_RM": 7879.188058283988,
+        "MAE_Increase_Std_RM": 661.9568877179415
+      },
+      {
+        "Raw_Feature": "Log_Age",
+        "MAE_Increase_Mean_RM": 7847.0720354266105,
+        "MAE_Increase_Std_RM": 660.6807031953068
+      },
+      {
+        "Raw_Feature": "Model",
+        "MAE_Increase_Mean_RM": 4870.891344711909,
+        "MAE_Increase_Std_RM": 189.99039273805056
+      },
+      {
+        "Raw_Feature": "Body_Type",
+        "MAE_Increase_Mean_RM": 2769.1101276255854,
+        "MAE_Increase_Std_RM": 146.4259541183463
+      },
+      {
+        "Raw_Feature": "Is_Luxury",
+        "MAE_Increase_Mean_RM": 1356.8815076441624,
+        "MAE_Increase_Std_RM": 153.97839113397615
+      },
+      {
+        "Raw_Feature": "Gear_Type",
+        "MAE_Increase_Mean_RM": 231.79791582553588,
+        "MAE_Increase_Std_RM": 96.65996053848181
+      },
+      {
+        "Raw_Feature": "State",
+        "MAE_Increase_Mean_RM": -51.81911153190522,
+        "MAE_Increase_Std_RM": 99.37789065696377
+      },
+      {
+        "Raw_Feature": "Mileage",
+        "MAE_Increase_Mean_RM": -207.90139755323253,
+        "MAE_Increase_Std_RM": 146.0374155686094
+      },
+      {
+        "Raw_Feature": "Log_Mileage",
+        "MAE_Increase_Mean_RM": -226.21858933979055,
+        "MAE_Increase_Std_RM": 142.55087573542352
+      },
+      {
+        "Raw_Feature": "Mileage_Per_Year",
+        "MAE_Increase_Mean_RM": -431.74633789089637,
+        "MAE_Increase_Std_RM": 147.51440466887232
+      }
+    ],
+    "ridge_top_positive": [
+      {
+        "Feature": "Model_Toyota Land Cruiser",
+        "Log_Beta": 0.8594833333569378,
+        "Pct_Effect": 136.19400427651271
+      },
+      {
+        "Feature": "Model_Ford MUSTANG",
+        "Log_Beta": 0.8261724837539588,
+        "Pct_Effect": 128.45578025397612
+      },
+      {
+        "Feature": "Model_Audi Q7",
+        "Log_Beta": 0.6865851181007757,
+        "Pct_Effect": 98.6918841710773
+      },
+      {
+        "Feature": "Model_Volkswagen Golf",
+        "Log_Beta": 0.6508882780483404,
+        "Pct_Effect": 91.72431178239688
+      },
+      {
+        "Feature": "Model_Lexus LS500 3.4",
+        "Log_Beta": 0.47214612607974576,
+        "Pct_Effect": 60.343166979255194
+      },
+      {
+        "Feature": "Model_MG ZS 1.5 Exclusive",
+        "Log_Beta": 0.4530861061323785,
+        "Pct_Effect": 57.31596393745908
+      },
+      {
+        "Feature": "Model_Mercedes-Benz S450L 3.0",
+        "Log_Beta": 0.4082026721808486,
+        "Pct_Effect": 50.41119719343297
+      },
+      {
+        "Feature": "Model_Toyota GR Supra",
+        "Log_Beta": 0.39744425232905894,
+        "Pct_Effect": 48.80168381814899
+      }
+    ],
+    "ridge_top_negative": [
+      {
+        "Feature": "Model_Mercedes-Benz C250 CGI",
+        "Log_Beta": -0.6180989826227797,
+        "Pct_Effect": -46.10319480353938
+      },
+      {
+        "Feature": "Model_Lexus CT200h",
+        "Log_Beta": -0.4916494204063774,
+        "Pct_Effect": -38.83832513977214
+      },
+      {
+        "Feature": "Model_Toyota Innova",
+        "Log_Beta": -0.4892527428077439,
+        "Pct_Effect": -38.69156452505108
+      },
+      {
+        "Feature": "Model_Volkswagen Vento",
+        "Log_Beta": -0.4696221108680864,
+        "Pct_Effect": -37.4761505521849
+      },
+      {
+        "Feature": "Model_Toyota Rush",
+        "Log_Beta": -0.4464699643022124,
+        "Pct_Effect": -36.01170207715943
+      },
+      {
+        "Feature": "Model_Mazda BT-50",
+        "Log_Beta": -0.43955630429683284,
+        "Pct_Effect": -35.567775932036646
+      },
+      {
+        "Feature": "Model_Jeep Grand Cherokee 3.6",
+        "Log_Beta": -0.42996678079131173,
+        "Pct_Effect": -34.946929552038476
+      },
+      {
+        "Feature": "Model_Land Rover Range Rover Evoque",
+        "Log_Beta": -0.42968579911836613,
+        "Pct_Effect": -34.928648263240476
+      }
+    ]
+  },
+  "robustness": {
+    "multi_seed": [
+      {
+        "seed": 42,
+        "model": "Random Forest Regressor",
+        "test_mae": 18194.295283558124,
+        "test_rmse": 37945.333752644794,
+        "test_r2": 0.8549656553389611
+      },
+      {
+        "seed": 42,
+        "model": "Gradient Boosting Regressor",
+        "test_mae": 18523.498415168942,
+        "test_rmse": 37975.118754978655,
+        "test_r2": 0.8547378779925194
+      },
+      {
+        "seed": 7,
+        "model": "Random Forest Regressor",
+        "test_mae": 18836.545834260774,
+        "test_rmse": 39793.755451923076,
+        "test_r2": 0.8629175359602559
+      },
+      {
+        "seed": 7,
+        "model": "Gradient Boosting Regressor",
+        "test_mae": 19383.74011372495,
+        "test_rmse": 45271.661092888,
+        "test_r2": 0.8225790467276061
+      },
+      {
+        "seed": 123,
+        "model": "Random Forest Regressor",
+        "test_mae": 16083.103332266392,
+        "test_rmse": 33814.54975269048,
+        "test_r2": 0.8492725595628637
+      },
+      {
+        "seed": 123,
+        "model": "Gradient Boosting Regressor",
+        "test_mae": 16722.90661963193,
+        "test_rmse": 33455.69607167945,
+        "test_r2": 0.852454745310454
+      },
+      {
+        "seed": 2024,
+        "model": "Random Forest Regressor",
+        "test_mae": 17957.714546418945,
+        "test_rmse": 38350.68240226156,
+        "test_r2": 0.8733884974368903
+      },
+      {
+        "seed": 2024,
+        "model": "Gradient Boosting Regressor",
+        "test_mae": 19338.991856701065,
+        "test_rmse": 43957.185065613325,
+        "test_r2": 0.8336638224127646
+      },
+      {
+        "seed": 999,
+        "model": "Random Forest Regressor",
+        "test_mae": 17088.297032802573,
+        "test_rmse": 35823.87061198137,
+        "test_r2": 0.876656774693991
+      },
+      {
+        "seed": 999,
+        "model": "Gradient Boosting Regressor",
+        "test_mae": 17883.33624557849,
+        "test_rmse": 42657.608854676175,
+        "test_r2": 0.8251106753527442
+      }
+    ],
+    "perturbations": [
+      {
+        "scenario": "Mileage +20%",
+        "mean_price_delta_rm": 10.019753046542084,
+        "mean_price_delta_pct": 0.010018586255188247
+      },
+      {
+        "scenario": "Mileage -20%",
+        "mean_price_delta_rm": 425.93014177082256,
+        "mean_price_delta_pct": 0.42588054258365216
+      },
+      {
+        "scenario": "Vehicle_Age +2 Years",
+        "mean_price_delta_rm": -20857.16069336338,
+        "mean_price_delta_pct": -20.854731895502837
+      },
+      {
+        "scenario": "Vehicle_Age -1 Year",
+        "mean_price_delta_rm": 8779.60728163312,
+        "mean_price_delta_pct": 8.778584904153483
+      },
+      {
+        "scenario": "Engine_Size +0.5 L",
+        "mean_price_delta_rm": 14454.819940800444,
+        "mean_price_delta_pct": 14.45313668984108
+      },
+      {
+        "scenario": "Engine_Size -0.5 L",
+        "mean_price_delta_rm": -16479.322038535036,
+        "mean_price_delta_pct": -16.477403036102306
+      }
+    ]
+  },
+  "bias_fairness": [
+    {
+      "dimension": "Geographic Region",
+      "subgroup": "Klang Valley (KL/Selangor/Putrajaya)",
+      "train_share_pct": 46.928499496475325,
+      "test_n": 235,
+      "mae_rm": 18747.412899779505,
+      "medae_rm": 6319.368394877616,
+      "mape_pct": 19.272151950358754,
+      "mean_signed_bias_rm": 5822.021940178392
+    },
+    {
+      "dimension": "Geographic Region",
+      "subgroup": "Major Commercial Hubs (Penang/Johor)",
+      "train_share_pct": 29.808660624370592,
+      "test_n": 167,
+      "mae_rm": 16430.857528852823,
+      "medae_rm": 4529.883376003621,
+      "mape_pct": 22.28918404578994,
+      "mean_signed_bias_rm": 946.9340851433137
+    },
+    {
+      "dimension": "Geographic Region",
+      "subgroup": "Other Peninsular States",
+      "train_share_pct": 16.46525679758308,
+      "test_n": 68,
+      "mae_rm": 21795.723364141028,
+      "medae_rm": 10697.557019791573,
+      "mape_pct": 23.713107826941116,
+      "mean_signed_bias_rm": 8963.55551076609
+    },
+    {
+      "dimension": "Geographic Region",
+      "subgroup": "East Malaysia (Sabah/Sarawak)",
+      "train_share_pct": 6.797583081570997,
+      "test_n": 27,
+      "mae_rm": 15217.049200007164,
+      "medae_rm": 6674.326352701915,
+      "mape_pct": 18.975728844567875,
+      "mean_signed_bias_rm": 6269.514154270535
+    },
+    {
+      "dimension": "Brand Tier",
+      "subgroup": "Mass-Market / National",
+      "train_share_pct": 68.932527693857,
+      "test_n": 358,
+      "mae_rm": 15773.133131711504,
+      "medae_rm": 5391.961006448397,
+      "mape_pct": 20.641254315294802,
+      "mean_signed_bias_rm": 4279.580447297506
+    },
+    {
+      "dimension": "Brand Tier",
+      "subgroup": "Luxury Continental/Premium",
+      "train_share_pct": 31.067472306143003,
+      "test_n": 139,
+      "mae_rm": 24430.094207019203,
+      "medae_rm": 9450.757364416844,
+      "mape_pct": 21.48572956935983,
+      "mean_signed_bias_rm": 5561.309387955011
+    },
+    {
+      "dimension": "Price Bracket",
+      "subgroup": "< RM 50,000 (Budget)",
+      "train_share_pct": 29.959718026183285,
+      "test_n": 142,
+      "mae_rm": 11182.162260922642,
+      "medae_rm": 2985.700161921657,
+      "mape_pct": 37.77563122380063,
+      "mean_signed_bias_rm": -10255.286204051992
+    },
+    {
+      "dimension": "Price Bracket",
+      "subgroup": "RM 50,000\u201399,999 (Mid-Range)",
+      "train_share_pct": 38.922457200402825,
+      "test_n": 208,
+      "mae_rm": 7742.772754671721,
+      "medae_rm": 4731.989764705464,
+      "mape_pct": 11.063896688992504,
+      "mean_signed_bias_rm": 121.52693718702673
+    },
+    {
+      "dimension": "Price Bracket",
+      "subgroup": "RM 100,000\u2013199,999 (Premium)",
+      "train_share_pct": 19.284994964753274,
+      "test_n": 79,
+      "mae_rm": 25423.165006583404,
+      "medae_rm": 15634.267286013273,
+      "mape_pct": 16.87540028463594,
+      "mean_signed_bias_rm": 14170.093633918053
+    },
+    {
+      "dimension": "Price Bracket",
+      "subgroup": ">= RM 200,000 (Luxury)",
+      "train_share_pct": 11.832829808660625,
+      "test_n": 68,
+      "mae_rm": 56408.39627037599,
+      "medae_rm": 29204.20858577649,
+      "mape_pct": 20.257333638826267,
+      "mean_signed_bias_rm": 38480.10950028249
+    },
+    {
+      "dimension": "Transmission",
+      "subgroup": "Automatic",
+      "train_share_pct": 73.41389728096676,
+      "test_n": 370,
+      "mae_rm": 11336.862369768896,
+      "medae_rm": 4731.989764705464,
+      "mape_pct": 9.47323194769488,
+      "mean_signed_bias_rm": 2379.77783479908
+    },
+    {
+      "dimension": "Transmission",
+      "subgroup": "Manual",
+      "train_share_pct": 26.586102719033235,
+      "test_n": 127,
+      "mae_rm": 38172.64314262913,
+      "medae_rm": 16454.106656507312,
+      "mape_pct": 54.102280585586236,
+      "mean_signed_bias_rm": 11217.275639233021
+    },
+    {
+      "dimension": "Vehicle Age Cohort",
+      "subgroup": "1\u20133 Years (Recent)",
+      "train_share_pct": 11.63141993957704,
+      "test_n": 52,
+      "mae_rm": 42283.393331271975,
+      "medae_rm": 27673.985320794483,
+      "mape_pct": 44.55779295536861,
+      "mean_signed_bias_rm": 15586.115586847336
+    },
+    {
+      "dimension": "Vehicle Age Cohort",
+      "subgroup": "4\u20136 Years (Mid-Life)",
+      "train_share_pct": 27.744209466263847,
+      "test_n": 142,
+      "mae_rm": 25331.313754981802,
+      "medae_rm": 9850.385860748618,
+      "mape_pct": 28.651291140324684,
+      "mean_signed_bias_rm": 4703.669672652598
+    },
+    {
+      "dimension": "Vehicle Age Cohort",
+      "subgroup": "7\u20139 Years (Mature)",
+      "train_share_pct": 39.32527693856999,
+      "test_n": 210,
+      "mae_rm": 13644.746902562145,
+      "medae_rm": 4918.295392439162,
+      "mape_pct": 15.409565581082905,
+      "mean_signed_bias_rm": 3588.7364771011326
+    },
+    {
+      "dimension": "Vehicle Age Cohort",
+      "subgroup": "10\u201316 Years (Older)",
+      "train_share_pct": 21.299093655589125,
+      "test_n": 93,
+      "mae_rm": 4100.912902761068,
+      "medae_rm": 2330.3670362913253,
+      "mape_pct": 8.113850617030899,
+      "mean_signed_bias_rm": 785.785385314897
+    },
+    {
+      "dimension": "Model Representation",
+      "subgroup": "Common Models (>=10 train rows)",
+      "train_share_pct": 73.26283987915407,
+      "test_n": 345,
+      "mae_rm": 21317.81656192026,
+      "medae_rm": 6674.326352701915,
+      "mape_pct": 25.196115684940015,
+      "mean_signed_bias_rm": 5301.580404053718
+    },
+    {
+      "dimension": "Model Representation",
+      "subgroup": "Moderate Models (3\u20139 train rows)",
+      "train_share_pct": 23.21248741188318,
+      "test_n": 119,
+      "mae_rm": 8322.04256084256,
+      "medae_rm": 3418.502009838361,
+      "mape_pct": 9.338586104166936,
+      "mean_signed_bias_rm": 1654.5282379485982
+    },
+    {
+      "dimension": "Model Representation",
+      "subgroup": "Rare/Unseen Models (0\u20132 train rows)",
+      "train_share_pct": 3.5246727089627394,
+      "test_n": 33,
+      "mae_rm": 21139.241737140434,
+      "medae_rm": 15883.167915535567,
+      "mape_pct": 17.337387797466263,
+      "mean_signed_bias_rm": 8459.930464964782
+    }
+  ]
+}

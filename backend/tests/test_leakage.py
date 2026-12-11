@@ -48,9 +48,10 @@ def test_no_leakage_in_models_and_preprocessors():
         fpath = os.path.join(models_dir, fname)
         if os.path.exists(fpath):
             pipe = joblib.load(fpath)
+            inner = pipe.regressor_ if hasattr(pipe, "regressor_") else (pipe.regressor if hasattr(pipe, "regressor") else pipe)
             # Verify feature names if available in column transformer
-            if hasattr(pipe, 'named_steps') and 'prep' in pipe.named_steps:
-                prep = pipe.named_steps['prep']
+            if hasattr(inner, 'named_steps') and 'prep' in inner.named_steps:
+                prep = inner.named_steps['prep']
                 if hasattr(prep, 'transformers'):
                     for trans in prep.transformers:
                         cols = trans[2]

@@ -1,6 +1,6 @@
 {
   "selected_model": "Random Forest Regressor",
-  "model_version": "v_20261101_174107",
+  "model_version": "v_20261210_223957",
   "random_state": 42,
   "train_size": 1986,
   "test_size": 497,
@@ -22,44 +22,44 @@
     },
     {
       "model": "Ridge Regression",
-      "cv_mae": 21908.306449005082,
-      "cv_mae_std": 2960.842936657096,
-      "cv_rmse": 46468.80065850717,
-      "cv_rmse_std": 13723.690778440092,
-      "cv_r2": 0.7709310970849257,
-      "cv_r2_std": 0.08889086497794978,
+      "cv_mae": 21931.416409175075,
+      "cv_mae_std": 2955.2759761108496,
+      "cv_rmse": 46512.69806658361,
+      "cv_rmse_std": 13719.668375115582,
+      "cv_r2": 0.7705191113649903,
+      "cv_r2_std": 0.08887472050186071,
       "test_mae": 20929.519390116566,
-      "test_rmse": 39952.84134055908,
+      "test_rmse": 39952.841340559076,
       "test_r2": 0.8392135509235505,
-      "generalization_gap": -978.7870588885162,
+      "generalization_gap": -1001.8970190585096,
       "is_selected": false
     },
     {
       "model": "Random Forest Regressor",
-      "cv_mae": 19052.88999736578,
-      "cv_mae_std": 2539.8317471379123,
-      "cv_rmse": 40575.261454731146,
-      "cv_rmse_std": 10399.820589855795,
-      "cv_r2": 0.8270466760651853,
-      "cv_r2_std": 0.05190089310585629,
+      "cv_mae": 19207.73222428694,
+      "cv_mae_std": 2758.156082288742,
+      "cv_rmse": 40801.40649251281,
+      "cv_rmse_std": 10494.928612929227,
+      "cv_r2": 0.8252154473208728,
+      "cv_r2_std": 0.05244686081532476,
       "test_mae": 18194.295283558124,
       "test_rmse": 37945.333752644794,
       "test_r2": 0.8549656553389611,
-      "generalization_gap": -858.5947138076554,
+      "generalization_gap": -1013.4369407288177,
       "is_selected": true
     },
     {
       "model": "Gradient Boosting Regressor",
-      "cv_mae": 19507.25008139536,
-      "cv_mae_std": 3015.90898485812,
-      "cv_rmse": 42311.52954538973,
-      "cv_rmse_std": 11222.79927050613,
-      "cv_r2": 0.8116946132788311,
-      "cv_r2_std": 0.05979718977730113,
+      "cv_mae": 19465.515568381343,
+      "cv_mae_std": 2938.5137287773555,
+      "cv_rmse": 42119.52735023126,
+      "cv_rmse_std": 11598.303501564385,
+      "cv_r2": 0.8133677927401448,
+      "cv_r2_std": 0.06284932423393068,
       "test_mae": 18523.498415168942,
       "test_rmse": 37975.118754978655,
       "test_r2": 0.8547378779925194,
-      "generalization_gap": -983.751666226417,
+      "generalization_gap": -942.0171532124004,
       "is_selected": false
     }
   ],
@@ -113,6 +113,6 @@
   "target_leakage_audit": {
     "status": "SECURE",
     "excluded_variable": "Monthly_Installment",
-    "justification": "Target leakage occurs because monthly installments are directly computed from the list price by vehicle financing institutions. Omission guarantees genuine predictive validity."
+    "justification": "Target leakage occurs because monthly installments are directly computed from the list price. Strict purge guarantees genuine generalizability."
   }
 }

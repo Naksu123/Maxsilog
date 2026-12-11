@@ -129,7 +129,8 @@ def test_model_metrics():
     res = client.get("/api/model/metrics")
     assert res.status_code == 200
     data = res.json()
-    assert data["selected_model"] == "Gradient Boosting Regressor"
+    assert data["selected_model"] == "Random Forest Regressor"
+    assert any(b["is_selected"] and b["model"] == data["selected_model"] for b in data["benchmark"])
     assert len(data["benchmark"]) == 4
     assert data["target_leakage_audit"]["status"] == "SECURE"
 

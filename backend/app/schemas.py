@@ -22,7 +22,7 @@ class PredictRequest(BaseModel):
     state: str = Field(default="Selangor", description="Malaysian state or territory", examples=["Selangor"])
     year: Optional[int] = Field(default=None, ge=1990, le=2026, description="Manufacturing year (optional; defaults to model median)", examples=[2018])
     engine_size: Optional[float] = Field(default=None, ge=0.5, le=8.0, description="Engine displacement in Liters (optional; defaults to model median)", examples=[1.5])
-    algorithm: Optional[str] = Field(default="Gradient Boosting Regressor", description="ML Algorithm to use for prediction")
+    algorithm: Optional[str] = Field(default=None, description="ML Algorithm to use for prediction (defaults to active CV champion)")
 
 
 class PredictResponse(BaseModel):

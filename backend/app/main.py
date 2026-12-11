@@ -230,10 +230,11 @@ def predict_price(req: PredictRequest):
         )
 
     # 1. Resolve Algorithm
-    algo_name = req.algorithm or "Gradient Boosting Regressor"
+    default_champ = METRICS.get("selected_model", "Random Forest Regressor")
+    algo_name = req.algorithm or default_champ
     if algo_name not in MODELS:
         # Fallback to selected champion
-        algo_name = "Gradient Boosting Regressor" if "Gradient Boosting Regressor" in MODELS else list(MODELS.keys())[0]
+        algo_name = default_champ if default_champ in MODELS else list(MODELS.keys())[0]
 
     model_pipeline = MODELS[algo_name]
 
@@ -291,7 +292,7 @@ def predict_price(req: PredictRequest):
         )
 
     # 5. Calculate Confidence Range based on algorithm's CV MAE
-    cv_mae = 18345.57  # fallback
+    cv_mae = 19202.62  # fallback
     for bench in METRICS.get("benchmark", []):
         if bench.get("model") == algo_name:
             cv_mae = bench.get("cv_mae", cv_mae)
