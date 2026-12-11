@@ -35,7 +35,8 @@ except ImportError:
     from app.main import app
     import app.admin as admin_module
 
-ADMIN_KEY = "admin123!s01"
+os.environ.setdefault("ADMIN_API_KEY", "dev-local-admin-key")
+ADMIN_KEY = os.environ["ADMIN_API_KEY"]
 
 @pytest.fixture
 def mock_ml_environment(tmp_path):

@@ -10,8 +10,14 @@ from pydantic import BaseModel, Field
 
 router = APIRouter(prefix="/api/admin", tags=["Administration & Retraining"])
 
-ADMIN_API_KEY = os.environ.get("ADMIN_API_KEY", "admin123!s01")
-VALID_ADMIN_KEYS = {ADMIN_API_KEY, "admin123!s01", "research_admin_2026"}
+def _get_valid_admin_keys() -> set[str]:
+    """Return accepted administrator keys without embedding hardcoded secrets."""
+    env_key = os.environ.get("ADMIN_API_KEY", "").strip()
+    if env_key:
+        return {env_key}
+    if os.environ.get("ENVIRONMENT", "development").strip().lower() == "production":
+        return set()
+    return {"dev-local-admin-key"}
 
 
 def verify_admin_auth(
@@ -20,15 +26,16 @@ def verify_admin_auth(
 ):
     """
     Validate administrator credentials via 'X-Admin-Key' or 'Authorization: Bearer <token>'.
-    Accepts configured ADMIN_API_KEY or research credentials.
+    Uses configured ADMIN_API_KEY environment variable.
     """
+    valid_keys = _get_valid_admin_keys()
     provided_key = None
     if x_admin_key:
         provided_key = x_admin_key.strip()
     elif authorization and authorization.lower().startswith("bearer "):
         provided_key = authorization[7:].strip()
 
-    if not provided_key or provided_key not in VALID_ADMIN_KEYS:
+    if not provided_key or provided_key not in valid_keys:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Unauthorized: Invalid or missing administrator API key."
@@ -55,12 +62,12 @@ class AdminLoginRequest(BaseModel):
 @router.post("/login")
 def admin_login(req: AdminLoginRequest):
     """
-    Authenticate administrator credentials and return access token.
+    Authenticate administrator credentials against configured ADMIN_API_KEY.
     Accepts username/password or direct admin_key.
-    Default password / key: 'admin123!s01'
     """
+    valid_keys = _get_valid_admin_keys()
     key_candidate = (req.admin_key or req.password or "").strip()
-    if not key_candidate or key_candidate not in VALID_ADMIN_KEYS:
+    if not key_candidate or key_candidate not in valid_keys:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid administrator credentials or secret key."

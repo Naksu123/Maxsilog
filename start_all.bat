@@ -3,7 +3,7 @@ title AutoValuate Launcher
 echo ========================================================
 echo   AutoValuate: Starting Full System (Backend + Frontend)
 echo ========================================================
-start "AutoValuate Backend (Port 8000)" cmd /k ""C:\Users\lemsb\anaconda3\python.exe" run_backend.py"
+start "AutoValuate Backend (Port 8000)" cmd /k "python run_backend.py"
 start "AutoValuate Frontend (Port 3000)" cmd /k "npm --prefix frontend run dev"
 echo.
 echo Both servers have been launched in separate windows!

@@ -9,8 +9,8 @@
     "dev:frontend": "npm --prefix frontend run dev",
     "build:frontend": "npm --prefix frontend run build",
     "start:frontend": "npm --prefix frontend run start",
-    "dev:backend": "\"C:\\Users\\lemsb\\anaconda3\\python.exe\" run_backend.py",
-    "test:backend": "\"C:\\Users\\lemsb\\anaconda3\\python.exe\" -m pytest backend/tests -v"
+    "dev:backend": "python run_backend.py",
+    "test:backend": "python -m pytest backend/tests -v"
   },
   "author": "Naksu123",
   "license": "MIT"

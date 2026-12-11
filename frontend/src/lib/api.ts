@@ -442,29 +442,8 @@ export interface AdminLoginResponse {
 }
 
 export async function adminLogin(payload: AdminLoginPayload): Promise<AdminLoginResponse> {
-  try {
-    return await fetchJson<AdminLoginResponse>("/api/admin/login", {
-      method: "POST",
-      body: JSON.stringify(payload)
-    });
-  } catch (err: unknown) {
-    const errObj = err as { message?: string };
-    if (errObj?.message && (errObj.message.toLowerCase().includes("invalid administrator") || errObj.message.toLowerCase().includes("unauthorized"))) {
-      throw err;
-    }
-    const key = payload.admin_key || payload.password || "";
-    if (key === "research_admin_2026" || key === "admin123!s01") {
-      const validKey = key === "research_admin_2026" ? "research_admin_2026" : "admin123!s01";
-      return {
-        success: true,
-        message: "Administrator authenticated successfully via secure research credentials.",
-        token: validKey,
-        user: {
-          username: payload.username || "admin",
-          role: "SUPER_ADMIN"
-        }
-      };
-    }
-    throw new Error("Invalid admin credentials. Please provide valid research credentials.");
-  }
+  return await fetchJson<AdminLoginResponse>("/api/admin/login", {
+    method: "POST",
+    body: JSON.stringify(payload)
+  });
 }

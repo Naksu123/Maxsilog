@@ -4,6 +4,7 @@ Tests authentication, scheduling status, manual retraining triggers, conflict lo
 """
 
 import os
+os.environ.setdefault("ADMIN_API_KEY", "dev-local-admin-key")
 import pytest
 from fastapi.testclient import TestClient
 from backend.app.main import app, load_artifacts, RETRAIN_MANAGER
@@ -12,7 +13,7 @@ from backend.ml.dataset_manager import compute_file_sha256, audit_and_prepare_da
 load_artifacts()
 client = TestClient(app)
 
-ADMIN_KEY = "admin123!s01"
+ADMIN_KEY = os.environ["ADMIN_API_KEY"]
 HEADERS = {"X-Admin-Key": ADMIN_KEY}
 
 
