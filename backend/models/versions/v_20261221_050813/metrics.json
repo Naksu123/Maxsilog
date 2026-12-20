@@ -1,0 +1,118 @@
+{
+  "selected_model": "Random Forest Regressor",
+  "model_version": "v_20261221_050813",
+  "random_state": 42,
+  "train_size": 1986,
+  "test_size": 497,
+  "k_folds": 5,
+  "benchmark": [
+    {
+      "model": "Simple Linear Regression (Baseline)",
+      "cv_mae": 51716.014935291096,
+      "cv_mae_std": 3269.032514636421,
+      "cv_rmse": 90333.64121509928,
+      "cv_rmse_std": 10396.040773122726,
+      "cv_r2": 0.13839010433094256,
+      "cv_r2_std": 0.02682706844122554,
+      "test_mae": 53280.8676415452,
+      "test_rmse": 92035.3237607565,
+      "test_r2": 0.14677574741008792,
+      "generalization_gap": 1564.8527062541034,
+      "is_selected": false
+    },
+    {
+      "model": "Ridge Regression",
+      "cv_mae": 21931.416409175104,
+      "cv_mae_std": 2955.2759761108437,
+      "cv_rmse": 46512.698066583675,
+      "cv_rmse_std": 13719.668375115618,
+      "cv_r2": 0.7705191113649896,
+      "cv_r2_std": 0.08887472050186128,
+      "test_mae": 20929.519390116606,
+      "test_rmse": 39952.8413405591,
+      "test_r2": 0.8392135509235504,
+      "generalization_gap": -1001.8970190584987,
+      "is_selected": false
+    },
+    {
+      "model": "Random Forest Regressor",
+      "cv_mae": 19162.557324201094,
+      "cv_mae_std": 2738.0621298497836,
+      "cv_rmse": 40709.05195819416,
+      "cv_rmse_std": 10451.366175713689,
+      "cv_r2": 0.8260121060471561,
+      "cv_r2_std": 0.05203041026563766,
+      "test_mae": 18151.600355824947,
+      "test_rmse": 37872.55406707062,
+      "test_r2": 0.8555214776289886,
+      "generalization_gap": -1010.9569683761474,
+      "is_selected": true
+    },
+    {
+      "model": "Gradient Boosting Regressor",
+      "cv_mae": 19357.14630485721,
+      "cv_mae_std": 2899.9916393065873,
+      "cv_rmse": 41631.743763321094,
+      "cv_rmse_std": 10869.725010178126,
+      "cv_r2": 0.8178333896943751,
+      "cv_r2_std": 0.056092358015260906,
+      "test_mae": 18540.67411846411,
+      "test_rmse": 38002.2703654197,
+      "test_r2": 0.8545300834858658,
+      "generalization_gap": -816.4721863931009,
+      "is_selected": false
+    }
+  ],
+  "diagnostic_outliers": [
+    {
+      "index": 1864,
+      "description": "2020 Renault Clio 1.6 RS (M) - Black Full Service Record",
+      "model": "Renault Clio 1.6 RS",
+      "mileage": 127500.0,
+      "actual_price": 284200.0,
+      "predicted_price": 58314.5637482343,
+      "residual_error": 225885.4362517657
+    },
+    {
+      "index": 1210,
+      "description": "2015 Chevrolet Colorado 2.8 High Country (M) - Dark Blue Full Service Record",
+      "model": "Chevrolet Colorado 2.8 High Country",
+      "mileage": 224500.0,
+      "actual_price": 273700.0,
+      "predicted_price": 51781.45649704561,
+      "residual_error": 221918.5435029544
+    },
+    {
+      "index": 1068,
+      "description": "2017 Land Rover Range Rover Sport 5.0 SVR SUV - FACELIFT 575BHP 1YR Warranty No Processing Fee No Accident No Flood 2018 - Black",
+      "model": "Land Rover Range Rover Sport",
+      "mileage": 183500.0,
+      "actual_price": 490500.0,
+      "predicted_price": 280114.2647294303,
+      "residual_error": 210385.73527056968
+    },
+    {
+      "index": 1915,
+      "description": "2022 Jeep Grand Cherokee 3.6 (M) - Grey Full Service Record",
+      "model": "Jeep Grand Cherokee 3.6",
+      "mileage": 114500.0,
+      "actual_price": 268900.0,
+      "predicted_price": 84711.10439658124,
+      "residual_error": 184188.89560341876
+    },
+    {
+      "index": 1178,
+      "description": "2018 Land Rover Range Rover 3.0 P400 Vogue SE SUV - VOGUE DIESEL WTY 2025 ,CRYSTAL BLACK IN COLOUR,PANAROMIC ROOF,POWER BOOT,ONE OF DATO VIP OWNER - Grey",
+      "model": "Land Rover Range",
+      "mileage": 198500.0,
+      "actual_price": 221800.0,
+      "predicted_price": 390416.20694002754,
+      "residual_error": -168616.20694002754
+    }
+  ],
+  "target_leakage_audit": {
+    "status": "SECURE",
+    "excluded_variable": "Monthly_Installment",
+    "justification": "Target leakage occurs because monthly installments are directly computed from the list price. Strict purge guarantees genuine generalizability."
+  }
+}

@@ -1,5 +1,124 @@
 [
   {
+    "run_id": "run_20261221_050902_119",
+    "timestamp_utc": "2026-12-20T21:09:02.119196+00:00",
+    "timestamp_myt": "2026-12-21T05:09:02.119196+08:00",
+    "trigger": "test_runner",
+    "force_retraining": false,
+    "data_changed": false,
+    "status": "skipped",
+    "duration_seconds": 0.08,
+    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
+    "dataset_validation": {
+      "status": "VALID",
+      "row_count": 2483,
+      "target_leakage_purged": true
+    },
+    "record_count": 2483,
+    "action": "Retained active production model",
+    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
+    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
+  },
+  {
+    "run_id": "run_20261221_050813_030",
+    "version_id": "v_20261221_050813",
+    "previous_version_id": "v_20261220_045441",
+    "new_version_id": "v_20261221_050813",
+    "timestamp_utc": "2026-12-20T21:08:13.030058+00:00",
+    "timestamp_myt": "2026-12-21T05:08:13.030058+08:00",
+    "trigger": "manual_admin",
+    "force_retraining": true,
+    "data_changed": false,
+    "status": "completed",
+    "duration_seconds": 49.08,
+    "selected_model": "Random Forest Regressor",
+    "model_type": "Random Forest Regressor",
+    "champion_cv_mae": 19162.557324201094,
+    "champion_cv_r2": 0.8260121060471561,
+    "evaluation_metrics": {
+      "cv_mae": 19162.557324201094,
+      "cv_mae_std": 2738.0621298497836,
+      "cv_rmse": 40709.05195819416,
+      "cv_rmse_std": 10451.366175713689,
+      "cv_r2": 0.8260121060471561,
+      "cv_r2_std": 0.05203041026563766,
+      "test_mae": 18151.600355824947,
+      "test_rmse": 37872.55406707062,
+      "test_r2": 0.8555214776289886,
+      "generalization_gap": -1010.9569683761474
+    },
+    "artifact_location": "versions/v_20261221_050813",
+    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
+    "dataset_validation": {
+      "status": "VALID",
+      "row_count": 2483,
+      "target_leakage_purged": true
+    },
+    "record_count": 2483,
+    "action": "Promoted new model version 'v_20261221_050813' (Random Forest Regressor) replacing 'v_20261220_045441' with CV MAE RM 19,162.56",
+    "message": "Model retraining and champion evaluation completed successfully."
+  },
+  {
+    "run_id": "run_20261221_050812_938",
+    "timestamp_utc": "2026-12-20T21:08:12.938842+00:00",
+    "timestamp_myt": "2026-12-21T05:08:12.938842+08:00",
+    "trigger": "manual_admin",
+    "force_retraining": false,
+    "data_changed": false,
+    "status": "skipped",
+    "duration_seconds": 0.09,
+    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
+    "dataset_validation": {
+      "status": "VALID",
+      "row_count": 2483,
+      "target_leakage_purged": true
+    },
+    "record_count": 2483,
+    "action": "Retained active production model",
+    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
+    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
+  },
+  {
+    "run_id": "run_20261221_050812_743",
+    "timestamp_utc": "2026-12-20T21:08:12.743169+00:00",
+    "timestamp_myt": "2026-12-21T05:08:12.743169+08:00",
+    "trigger": "manual_admin",
+    "force_retraining": false,
+    "data_changed": false,
+    "status": "skipped",
+    "duration_seconds": 0.09,
+    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
+    "dataset_validation": {
+      "status": "VALID",
+      "row_count": 2483,
+      "target_leakage_purged": true
+    },
+    "record_count": 2483,
+    "action": "Retained active production model",
+    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
+    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
+  },
+  {
+    "run_id": "run_20261221_050810_053",
+    "timestamp_utc": "2026-12-20T21:08:10.053960+00:00",
+    "timestamp_myt": "2026-12-21T05:08:10.053960+08:00",
+    "trigger": "cli_runner",
+    "force_retraining": false,
+    "data_changed": false,
+    "status": "skipped",
+    "duration_seconds": 0.09,
+    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
+    "dataset_validation": {
+      "status": "VALID",
+      "row_count": 2483,
+      "target_leakage_purged": true
+    },
+    "record_count": 2483,
+    "action": "Retained active production model",
+    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
+    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
+  },
+  {
     "run_id": "run_20261220_045514_814",
     "timestamp_utc": "2026-12-19T20:55:14.814527+00:00",
     "timestamp_myt": "2026-12-20T04:55:14.814527+08:00",
@@ -1069,143 +1188,5 @@
     "action": "Retained active production model",
     "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
     "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
-  },
-  {
-    "run_id": "run_20261211_165730_371",
-    "timestamp_utc": "2026-12-11T08:57:30.371930+00:00",
-    "timestamp_myt": "2026-12-11T16:57:30.371930+08:00",
-    "trigger": "test_runner",
-    "force_retraining": false,
-    "data_changed": false,
-    "status": "skipped",
-    "duration_seconds": 0.08,
-    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
-    "dataset_validation": {
-      "status": "VALID",
-      "row_count": 2483,
-      "target_leakage_purged": true
-    },
-    "record_count": 2483,
-    "action": "Retained active production model",
-    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
-    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
-  },
-  {
-    "run_id": "run_20261211_165646_484",
-    "version_id": "v_20261211_165646",
-    "previous_version_id": "v_20261211_165559",
-    "new_version_id": "v_20261211_165646",
-    "timestamp_utc": "2026-12-11T08:56:46.484309+00:00",
-    "timestamp_myt": "2026-12-11T16:56:46.484309+08:00",
-    "trigger": "manual_admin",
-    "force_retraining": true,
-    "data_changed": false,
-    "status": "completed",
-    "duration_seconds": 43.88,
-    "selected_model": "Random Forest Regressor",
-    "model_type": "Random Forest Regressor",
-    "champion_cv_mae": 19207.091341034546,
-    "champion_cv_r2": 0.8252178133472597,
-    "evaluation_metrics": {
-      "cv_mae": 19207.091341034546,
-      "cv_mae_std": 2757.950733151113,
-      "cv_rmse": 40801.0640486681,
-      "cv_rmse_std": 10497.924751701203,
-      "cv_r2": 0.8252178133472597,
-      "cv_r2_std": 0.05247212250367746,
-      "test_mae": 18194.638380419314,
-      "test_rmse": 37945.418324353144,
-      "test_r2": 0.8549650088396552,
-      "generalization_gap": -1012.4529606152319
-    },
-    "artifact_location": "versions/v_20261211_165646",
-    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
-    "dataset_validation": {
-      "status": "VALID",
-      "row_count": 2483,
-      "target_leakage_purged": true
-    },
-    "record_count": 2483,
-    "action": "Promoted new model version 'v_20261211_165646' (Random Forest Regressor) replacing 'v_20261211_165559' with CV MAE RM 19,207.09",
-    "message": "Model retraining and champion evaluation completed successfully."
-  },
-  {
-    "run_id": "run_20261211_165646_397",
-    "timestamp_utc": "2026-12-11T08:56:46.397298+00:00",
-    "timestamp_myt": "2026-12-11T16:56:46.397298+08:00",
-    "trigger": "manual_admin",
-    "force_retraining": false,
-    "data_changed": false,
-    "status": "skipped",
-    "duration_seconds": 0.08,
-    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
-    "dataset_validation": {
-      "status": "VALID",
-      "row_count": 2483,
-      "target_leakage_purged": true
-    },
-    "record_count": 2483,
-    "action": "Retained active production model",
-    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
-    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
-  },
-  {
-    "run_id": "run_20261211_165646_208",
-    "timestamp_utc": "2026-12-11T08:56:46.208052+00:00",
-    "timestamp_myt": "2026-12-11T16:56:46.208052+08:00",
-    "trigger": "manual_admin",
-    "force_retraining": false,
-    "data_changed": false,
-    "status": "skipped",
-    "duration_seconds": 0.08,
-    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
-    "dataset_validation": {
-      "status": "VALID",
-      "row_count": 2483,
-      "target_leakage_purged": true
-    },
-    "record_count": 2483,
-    "action": "Retained active production model",
-    "skip_reason": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override.",
-    "message": "Dataset fingerprint is unchanged since the last successful training (SHA-256: 0d1e0ffadc54...). Normal retraining skipped under automated data-change policy. Check 'Force Retraining' to override."
-  },
-  {
-    "run_id": "run_20261211_165559_843",
-    "version_id": "v_20261211_165559",
-    "previous_version_id": "v_20261210_223957",
-    "new_version_id": "v_20261211_165559",
-    "timestamp_utc": "2026-12-11T08:55:59.843702+00:00",
-    "timestamp_myt": "2026-12-11T16:55:59.843702+08:00",
-    "trigger": "cli_runner",
-    "force_retraining": false,
-    "data_changed": true,
-    "status": "completed",
-    "duration_seconds": 43.93,
-    "selected_model": "Random Forest Regressor",
-    "model_type": "Random Forest Regressor",
-    "champion_cv_mae": 19207.091341034546,
-    "champion_cv_r2": 0.8252178133472597,
-    "evaluation_metrics": {
-      "cv_mae": 19207.091341034546,
-      "cv_mae_std": 2757.950733151113,
-      "cv_rmse": 40801.0640486681,
-      "cv_rmse_std": 10497.924751701203,
-      "cv_r2": 0.8252178133472597,
-      "cv_r2_std": 0.05247212250367746,
-      "test_mae": 18194.638380419314,
-      "test_rmse": 37945.418324353144,
-      "test_r2": 0.8549650088396552,
-      "generalization_gap": -1012.4529606152319
-    },
-    "artifact_location": "versions/v_20261211_165559",
-    "dataset_fingerprint": "0d1e0ffadc54c524cc79fb931ba8c47e91beb8260a9693fc286f6753a7674f77",
-    "dataset_validation": {
-      "status": "VALID",
-      "row_count": 2483,
-      "target_leakage_purged": true
-    },
-    "record_count": 2483,
-    "action": "Promoted new model version 'v_20261211_165559' (Random Forest Regressor) replacing 'v_20261210_223957' with CV MAE RM 19,207.09",
-    "message": "Model retraining and champion evaluation completed successfully."
   }
 ]
