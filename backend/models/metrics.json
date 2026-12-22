@@ -1,6 +1,6 @@
 {
   "selected_model": "Random Forest Regressor",
-  "model_version": "v_20261221_050813",
+  "model_version": "v_20261222_080545",
   "random_state": 42,
   "train_size": 1986,
   "test_size": 497,
@@ -12,8 +12,8 @@
       "cv_mae_std": 3269.032514636421,
       "cv_rmse": 90333.64121509928,
       "cv_rmse_std": 10396.040773122726,
-      "cv_r2": 0.13839010433094256,
-      "cv_r2_std": 0.02682706844122554,
+      "cv_r2": 0.13839010433094254,
+      "cv_r2_std": 0.026827068441225527,
       "test_mae": 53280.8676415452,
       "test_rmse": 92035.3237607565,
       "test_r2": 0.14677574741008792,
@@ -22,44 +22,44 @@
     },
     {
       "model": "Ridge Regression",
-      "cv_mae": 21931.416409175104,
-      "cv_mae_std": 2955.2759761108437,
-      "cv_rmse": 46512.698066583675,
-      "cv_rmse_std": 13719.668375115618,
-      "cv_r2": 0.7705191113649896,
-      "cv_r2_std": 0.08887472050186128,
-      "test_mae": 20929.519390116606,
-      "test_rmse": 39952.8413405591,
-      "test_r2": 0.8392135509235504,
-      "generalization_gap": -1001.8970190584987,
+      "cv_mae": 21931.416409175203,
+      "cv_mae_std": 2955.2759761108896,
+      "cv_rmse": 46512.698066583995,
+      "cv_rmse_std": 13719.668375116009,
+      "cv_r2": 0.7705191113649864,
+      "cv_r2_std": 0.08887472050186505,
+      "test_mae": 20929.519390116588,
+      "test_rmse": 39952.841340559055,
+      "test_r2": 0.8392135509235508,
+      "generalization_gap": -1001.8970190586151,
       "is_selected": false
     },
     {
       "model": "Random Forest Regressor",
-      "cv_mae": 19162.557324201094,
-      "cv_mae_std": 2738.0621298497836,
-      "cv_rmse": 40709.05195819416,
-      "cv_rmse_std": 10451.366175713689,
-      "cv_r2": 0.8260121060471561,
-      "cv_r2_std": 0.05203041026563766,
-      "test_mae": 18151.600355824947,
-      "test_rmse": 37872.55406707062,
-      "test_r2": 0.8555214776289886,
-      "generalization_gap": -1010.9569683761474,
+      "cv_mae": 19207.091341034546,
+      "cv_mae_std": 2757.950733151113,
+      "cv_rmse": 40801.0640486681,
+      "cv_rmse_std": 10497.924751701203,
+      "cv_r2": 0.8252178133472597,
+      "cv_r2_std": 0.05247212250367746,
+      "test_mae": 18194.638380419314,
+      "test_rmse": 37945.418324353144,
+      "test_r2": 0.8549650088396552,
+      "generalization_gap": -1012.4529606152319,
       "is_selected": true
     },
     {
       "model": "Gradient Boosting Regressor",
-      "cv_mae": 19357.14630485721,
-      "cv_mae_std": 2899.9916393065873,
-      "cv_rmse": 41631.743763321094,
-      "cv_rmse_std": 10869.725010178126,
-      "cv_r2": 0.8178333896943751,
-      "cv_r2_std": 0.056092358015260906,
-      "test_mae": 18540.67411846411,
-      "test_rmse": 38002.2703654197,
-      "test_r2": 0.8545300834858658,
-      "generalization_gap": -816.4721863931009,
+      "cv_mae": 19465.515568381343,
+      "cv_mae_std": 2938.5137287773555,
+      "cv_rmse": 42119.52735023126,
+      "cv_rmse_std": 11598.303501564384,
+      "cv_r2": 0.8133677927401448,
+      "cv_r2_std": 0.06284932423393068,
+      "test_mae": 18523.498415168942,
+      "test_rmse": 37975.118754978655,
+      "test_r2": 0.8547378779925194,
+      "generalization_gap": -942.0171532124004,
       "is_selected": false
     }
   ],
@@ -70,8 +70,8 @@
       "model": "Renault Clio 1.6 RS",
       "mileage": 127500.0,
       "actual_price": 284200.0,
-      "predicted_price": 58314.5637482343,
-      "residual_error": 225885.4362517657
+      "predicted_price": 58383.25913024519,
+      "residual_error": 225816.7408697548
     },
     {
       "index": 1210,
@@ -79,8 +79,8 @@
       "model": "Chevrolet Colorado 2.8 High Country",
       "mileage": 224500.0,
       "actual_price": 273700.0,
-      "predicted_price": 51781.45649704561,
-      "residual_error": 221918.5435029544
+      "predicted_price": 51467.25567870595,
+      "residual_error": 222232.74432129404
     },
     {
       "index": 1068,
@@ -88,8 +88,8 @@
       "model": "Land Rover Range Rover Sport",
       "mileage": 183500.0,
       "actual_price": 490500.0,
-      "predicted_price": 280114.2647294303,
-      "residual_error": 210385.73527056968
+      "predicted_price": 280415.07840853464,
+      "residual_error": 210084.92159146536
     },
     {
       "index": 1915,
@@ -97,8 +97,8 @@
       "model": "Jeep Grand Cherokee 3.6",
       "mileage": 114500.0,
       "actual_price": 268900.0,
-      "predicted_price": 84711.10439658124,
-      "residual_error": 184188.89560341876
+      "predicted_price": 84354.19717505902,
+      "residual_error": 184545.802824941
     },
     {
       "index": 1178,
@@ -106,8 +106,8 @@
       "model": "Land Rover Range",
       "mileage": 198500.0,
       "actual_price": 221800.0,
-      "predicted_price": 390416.20694002754,
-      "residual_error": -168616.20694002754
+      "predicted_price": 391073.2335342718,
+      "residual_error": -169273.23353427183
     }
   ],
   "target_leakage_audit": {
