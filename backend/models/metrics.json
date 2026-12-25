@@ -1,6 +1,6 @@
 {
   "selected_model": "Random Forest Regressor",
-  "model_version": "v_20261225_063055",
+  "model_version": "v_20261226_063050",
   "random_state": 42,
   "train_size": 1986,
   "test_size": 497,
