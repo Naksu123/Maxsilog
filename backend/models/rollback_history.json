@@ -1,5 +1,33 @@
 [
   {
+    "event_id": "evt_promote_20270102_071649_633",
+    "event_type": "PROMOTION",
+    "timestamp_utc": "2027-01-01T23:16:49.633755+00:00",
+    "timestamp_myt": "2027-01-02T07:16:49.633755+08:00",
+    "previous_version_id": "v_20270101_071137",
+    "new_version_id": "v_20270102_071649",
+    "deployed_version_id": "v_20270102_071649",
+    "model_type": "Random Forest Regressor",
+    "cv_mae": 19207.091341034546,
+    "cv_r2": 0.8252178133472597,
+    "evaluation_metrics": {
+      "cv_mae": 19207.091341034546,
+      "cv_mae_std": 2757.950733151113,
+      "cv_rmse": 40801.0640486681,
+      "cv_rmse_std": 10497.924751701203,
+      "cv_r2": 0.8252178133472597,
+      "cv_r2_std": 0.05247212250367746,
+      "test_mae": 18194.638380419314,
+      "test_rmse": 37945.418324353144,
+      "test_r2": 0.8549650088396552,
+      "generalization_gap": -1012.4529606152319
+    },
+    "artifact_location": "versions/v_20270102_071649",
+    "trigger": "manual_admin",
+    "status": "deployed",
+    "message": "Successfully promoted new model version 'v_20270102_071649' (Random Forest Regressor) replacing 'v_20270101_071137'"
+  },
+  {
     "event_id": "evt_promote_20270101_071137_400",
     "event_type": "PROMOTION",
     "timestamp_utc": "2026-12-31T23:11:37.400252+00:00",
